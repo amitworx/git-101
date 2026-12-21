@@ -1,0 +1,224 @@
+$ cd handbook
+
+$ git log --oneline --graph --all
+* 1180145 (HEAD -> main) Increase holidays to 28 days
+* fbd8cb9 Add expenses page
+| * 834ea50 (api-docs-2) Document API authentication
+| * 5022159 (api-docs-1) Add API page
+|/  
+| * 1f82e37 (tone) Write numbers in words
+|/  
+| * 553608b (onboarding) Fix typo in onboarding page
+| * 1ea5ca6 Add first-week checklist
+| * ec0ccbd wip
+| * b111bb7 Add onbording page
+|/  
+* 25c8505 Add holidays page
+* cbbfc34 Add handbook README
+
+$ git switch onboarding
+Switched to branch 'onboarding'
+
+$ git rebase main
+Successfully rebased and updated refs/heads/onboarding.
+
+$ git log --oneline --graph --all
+* 8b23375 (HEAD -> onboarding) Fix typo in onboarding page
+* 807b44f Add first-week checklist
+* 057d18a wip
+* 14a481b Add onbording page
+* 1180145 (main) Increase holidays to 28 days
+* fbd8cb9 Add expenses page
+| * 834ea50 (api-docs-2) Document API authentication
+| * 5022159 (api-docs-1) Add API page
+|/  
+| * 1f82e37 (tone) Write numbers in words
+|/  
+* 25c8505 Add holidays page
+* cbbfc34 Add handbook README
+
+$ git rebase -i main
+[detached HEAD 6b91cfa] Add onboarding page
+ Date: Fri Oct 2 10:00:00 2026 +0000
+ 1 file changed, 3 insertions(+)
+ create mode 100644 onboarding.md
+Successfully rebased and updated refs/heads/onboarding.
+
+$ git log --oneline -4
+85bdb7a (HEAD -> onboarding) Add first-week checklist
+7c9ab20 Add onboarding page
+1180145 (main) Increase holidays to 28 days
+fbd8cb9 Add expenses page
+
+$ git show --stat HEAD~1
+commit 7c9ab20ee59d08ffd334996b8dd5aab79ac75c46
+Author: Alex Kim <alex@example.com>
+Date:   Fri Oct 2 10:00:00 2026 +0000
+
+    Add onboarding page
+
+ onboarding.md | 3 +++
+ 1 file changed, 3 insertions(+)
+
+$ ls
+README.md
+checklist.md
+expenses.md
+holidays.md
+onboarding.md
+
+$ git commit -a --fixup HEAD
+[onboarding a98afb5] fixup! Add first-week checklist
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline -3
+a98afb5 (HEAD -> onboarding) fixup! Add first-week checklist
+85bdb7a Add first-week checklist
+7c9ab20 Add onboarding page
+
+$ git rebase -i --autosquash main
+Successfully rebased and updated refs/heads/onboarding.
+
+$ git log --oneline -3
+6b79331 (HEAD -> onboarding) Add first-week checklist
+7c9ab20 Add onboarding page
+1180145 (main) Increase holidays to 28 days
+
+$ git show HEAD --stat
+commit 6b793318c264f0fb90669ac82b5d34bf2658214a (HEAD -> onboarding)
+Author: Alex Kim <alex@example.com>
+Date:   Fri Oct 2 11:00:00 2026 +0000
+
+    Add first-week checklist
+
+ checklist.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge --ff-only onboarding
+Updating 1180145..6b79331
+Fast-forward
+ checklist.md  | 5 +++++
+ onboarding.md | 3 +++
+ 2 files changed, 8 insertions(+)
+ create mode 100644 checklist.md
+ create mode 100644 onboarding.md
+
+$ git log --oneline --graph -5
+* 6b79331 (HEAD -> main, onboarding) Add first-week checklist
+* 7c9ab20 Add onboarding page
+* 1180145 Increase holidays to 28 days
+* fbd8cb9 Add expenses page
+* 25c8505 Add holidays page
+
+$ git switch tone
+Switched to branch 'tone'
+
+$ git rebase main
+Auto-merging holidays.md
+CONFLICT (content): Merge conflict in holidays.md
+error: could not apply 1f82e37... Write numbers in words
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 1f82e37... # Write numbers in words
+
+$ git status
+interactive rebase in progress; onto 6b79331
+Last command done (1 command done):
+   pick 1f82e37 # Write numbers in words
+No commands remaining.
+You are currently rebasing branch 'tone' on '6b79331'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   holidays.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ cat holidays.md
+# Holidays
+
+<<<<<<< HEAD
+Everyone gets 28 days a year.
+=======
+Everyone gets twenty-five days of holiday a year.
+>>>>>>> 1f82e37 (Write numbers in words)
+Book them in the team calendar.
+
+$ git add holidays.md
+
+$ git rebase --continue
+[detached HEAD e0d6a84] Write numbers in words
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Successfully rebased and updated refs/heads/tone.
+
+$ git log --oneline -3
+e0d6a84 (HEAD -> tone) Write numbers in words
+6b79331 (onboarding, main) Add first-week checklist
+7c9ab20 Add onboarding page
+
+$ git log --oneline --graph main api-docs-2
+* 6b79331 (onboarding, main) Add first-week checklist
+* 7c9ab20 Add onboarding page
+* 1180145 Increase holidays to 28 days
+* fbd8cb9 Add expenses page
+| * 834ea50 (api-docs-2) Document API authentication
+| * 5022159 (api-docs-1) Add API page
+|/  
+* 25c8505 Add holidays page
+* cbbfc34 Add handbook README
+
+$ git switch api-docs-2
+Switched to branch 'api-docs-2'
+
+$ git rebase --update-refs main
+Successfully rebased and updated refs/heads/api-docs-2.
+Updated the following refs with --update-refs:
+	refs/heads/api-docs-1
+
+$ git log --oneline --graph main api-docs-2
+* e660c42 (HEAD -> api-docs-2) Document API authentication
+* 62bb69e (api-docs-1) Add API page
+* 6b79331 (onboarding, main) Add first-week checklist
+* 7c9ab20 Add onboarding page
+* 1180145 Increase holidays to 28 days
+* fbd8cb9 Add expenses page
+* 25c8505 Add holidays page
+* cbbfc34 Add handbook README
+
+$ git branch -v
+  api-docs-1 62bb69e Add API page
+* api-docs-2 e660c42 Document API authentication
+  main       6b79331 Add first-week checklist
+  onboarding 6b79331 Add first-week checklist
+  tone       e0d6a84 Write numbers in words
+
+$ git reflog -3
+e660c42 (HEAD -> api-docs-2) HEAD@{0}: rebase (finish): returning to refs/heads/api-docs-2
+e660c42 (HEAD -> api-docs-2) HEAD@{1}: rebase (pick): Document API authentication
+62bb69e (api-docs-1) HEAD@{2}: rebase (pick): Add API page
+
+$ git reset --hard ORIG_HEAD
+HEAD is now at 834ea50 Document API authentication
+
+$ git reflog -2 api-docs-1
+62bb69e (api-docs-1) api-docs-1@{0}: rewritten during rebase
+5022159 api-docs-1@{1}: commit: Add API page
+
+$ git branch -f api-docs-1 api-docs-1@{1}
+
+$ git log --oneline --graph -4
+* 834ea50 (HEAD -> api-docs-2) Document API authentication
+* 5022159 (api-docs-1) Add API page
+* 25c8505 Add holidays page
+* cbbfc34 Add handbook README
+

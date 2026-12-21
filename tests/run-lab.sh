@@ -54,6 +54,10 @@ actual="$work/actual.out"
   done < "$labdir/commands.txt"
 ) > "$actual"
 
+# Show progress lines the way a terminal does: only the text after the last
+# carriage return survives.
+perl -pi -e 's/^.*\r(?=[^\r\n])//' "$actual"
+
 # Hide the temporary paths so the transcript is the same on every machine.
 paths=("$work")
 if command -v cygpath >/dev/null 2>&1; then paths+=("$(cygpath -m "$work")"); fi

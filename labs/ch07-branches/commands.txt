@@ -1,0 +1,50 @@
+# Chapter 7: branches.
+cd bookshelf
+git log --oneline
+git branch
+cat .git/HEAD
+git rev-parse main
+git branch add-ratings
+git branch
+git log --oneline --graph --all
+git switch add-ratings
+git branch
+cat .git/HEAD
+#! perl -pi -e 's/^- The Hobbit$/- The Hobbit (5\/5)/; s/^- Dune$/- Dune (4\/5)/; s/^- Middlemarch$/- Middlemarch (5\/5)/' books.md
+# date 2026-07-02 10:00:00 +0000
+git commit -a -m "Rate every book out of 5"
+#! printf '\nRatings are out of 5.\n' >> README.md
+# date 2026-07-02 10:05:00 +0000
+git commit -a -m "Explain ratings in README"
+git log --oneline --graph --all
+git switch main
+cat books.md
+#! printf -- '- Beloved\n' >> books.md
+# date 2026-07-03 08:00:00 +0000
+git commit -a -m "Add Beloved"
+git log --oneline --graph --all
+git switch -c fix-readme
+#! perl -pi -e 's/of them\./of them, in the order I read them./' README.md
+# date 2026-07-03 08:30:00 +0000
+git commit -a -m "Say books are in reading order"
+git switch main
+git branch -v
+git branch --merged
+git branch --no-merged
+git branch -d fix-readme
+git branch -D fix-readme
+git branch -m add-ratings ratings
+git branch
+#! printf -- '- Ulysses\n' >> books.md
+git switch ratings
+git status --short
+git restore books.md
+git switch --detach HEAD~1
+git status
+#! printf -- '- Emma\n' >> books.md
+# date 2026-07-03 09:00:00 +0000
+git commit -a -m "Try adding Emma"
+git log --oneline --graph --all
+git switch main
+git branch try-emma 3ce9141
+git log --oneline --graph --all

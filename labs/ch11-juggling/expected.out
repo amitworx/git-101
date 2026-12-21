@@ -1,0 +1,197 @@
+$ cd status-page
+
+$ git log --oneline --graph --all
+* cb6317e (HEAD -> dark-mode) Start dark mode
+* 94b48fb (main) Add style for outages
+* c5753cf (release-1.0) Add status page
+
+$ git status
+On branch dark-mode
+nothing to commit, working tree clean
+
+$ git status --short
+ M style.css
+?? TODO.txt
+
+$ git stash
+Saved working directory and index state WIP on dark-mode: cb6317e Start dark mode
+
+$ git status --short
+?? TODO.txt
+
+$ git stash list
+stash@{0}: WIP on dark-mode: cb6317e Start dark mode
+
+$ git stash pop
+On branch dark-mode
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   style.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	TODO.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (c717c76042c789de8e92c51f842db36baf700d94)
+
+$ git stash -u
+Saved working directory and index state WIP on dark-mode: cb6317e Start dark mode
+
+$ git status --short
+
+$ git stash list
+stash@{0}: WIP on dark-mode: cb6317e Start dark mode
+
+$ git switch main
+Switched to branch 'main'
+
+$ git diff --stat
+ index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git commit -a -m "Fix support email address"
+[main a20340f] Fix support email address
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch dark-mode
+Switched to branch 'dark-mode'
+
+$ git stash show -p
+diff --git a/style.css b/style.css
+index d038800..bcd62e6 100644
+--- a/style.css
++++ b/style.css
+@@ -3,5 +3,5 @@ body { font-family: sans-serif; background: white; color: black; }
+ .down { color: red; }
+ 
+ @media (prefers-color-scheme: dark) {
+-  body { background: #111; }
++  body { background: #111; color: #eee; }
+ }
+
+$ git stash pop
+On branch dark-mode
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   style.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	TODO.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (e1a38ed66107571f4b95d3fa26f30dec346579cb)
+
+$ git status --short
+ M style.css
+?? TODO.txt
+
+$ git stash list
+
+$ git stash push -m "Dark text colour" style.css
+Saved working directory and index state On dark-mode: Dark text colour
+
+$ git stash list
+stash@{0}: On dark-mode: Dark text colour
+
+$ git status --short
+?? TODO.txt
+
+$ git stash apply
+On branch dark-mode
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   style.css
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	TODO.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git stash list
+stash@{0}: On dark-mode: Dark text colour
+
+$ git stash drop
+Dropped refs/stash@{0} (82f824ddd10883b78c70e6b25b95b2367513d209)
+
+$ git stash list
+
+$ git commit -a -m "Use light text in dark mode"
+[dark-mode 4678c59] Use light text in dark mode
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git worktree add ../status-hotfix -b hotfix main
+Preparing worktree (new branch 'hotfix')
+HEAD is now at a20340f Fix support email address
+
+$ git worktree list
+~/git-101/playground/status-page   4678c59 [dark-mode]
+~/git-101/playground/status-hotfix a20340f [hotfix]
+
+$ cd ../status-hotfix
+
+$ git status
+On branch hotfix
+nothing to commit, working tree clean
+
+$ git commit -a -m "Show last incident"
+[hotfix 9de2545] Show last incident
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ cd ../status-page
+
+$ git log --oneline -2 hotfix
+9de2545 (hotfix) Show last incident
+a20340f (main) Fix support email address
+
+$ git worktree remove ../status-hotfix
+
+$ git worktree list
+~/git-101/playground/status-page 4678c59 [dark-mode]
+
+$ git log --oneline --graph --all
+* 9de2545 (hotfix) Show last incident
+* a20340f (main) Fix support email address
+| * 4678c59 (HEAD -> dark-mode) Use light text in dark mode
+| * cb6317e Start dark mode
+|/  
+* 94b48fb Add style for outages
+* c5753cf (release-1.0) Add status page
+
+$ git switch release-1.0
+Switched to branch 'release-1.0'
+
+$ git log --oneline -2 main
+a20340f (main) Fix support email address
+94b48fb Add style for outages
+
+$ git cherry-pick -x a20340f
+[release-1.0 c78e8f5] Fix support email address
+ Date: Thu Nov 5 08:00:00 2026 +0100
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git log --oneline --graph --all
+* c78e8f5 (HEAD -> release-1.0) Fix support email address
+| * 9de2545 (hotfix) Show last incident
+| * a20340f (main) Fix support email address
+| | * 4678c59 (dark-mode) Use light text in dark mode
+| | * cb6317e Start dark mode
+| |/  
+| * 94b48fb Add style for outages
+|/  
+* c5753cf Add status page
+
+$ git show --no-patch HEAD
+commit c78e8f52217746dee0e2327defb418557a049770 (HEAD -> release-1.0)
+Author: Alex Kim <alex@example.com>
+Date:   Thu Nov 5 08:00:00 2026 +0100
+
+    Fix support email address
+    
+    (cherry picked from commit a20340f96457b14a8cac5af639e31e7d8ecace79)
+

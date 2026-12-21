@@ -1,0 +1,57 @@
+# Chapter 11: stash, worktree, cherry-pick.
+cd status-page
+git log --oneline --graph --all
+git status
+# Half-finished dark mode work
+#! perl -pi -e 's/  body \{ background: #111; \}/  body { background: #111; color: #eee; }/' style.css
+#! printf 'Dark mode: check contrast of .ok and .down\n' > TODO.txt
+git status --short
+# 11.2 Stash
+git stash
+git status --short
+git stash list
+git stash pop
+git stash -u
+git status --short
+git stash list
+git switch main
+#! perl -pi -e 's/suport\@example.com/support\@example.com/' index.html
+git diff --stat
+# date 2026-11-05 08:00:00 +0100
+git commit -a -m "Fix support email address"
+git switch dark-mode
+git stash show -p
+git stash pop
+git status --short
+git stash list
+# 11.4 Stash with a message, and only some files
+git stash push -m "Dark text colour" style.css
+git stash list
+git status --short
+git stash apply
+git stash list
+git stash drop
+git stash list
+#! rm TODO.txt
+# date 2026-11-05 09:00:00 +0100
+git commit -a -m "Use light text in dark mode"
+# 11.5 Worktrees
+git worktree add ../status-hotfix -b hotfix main
+git worktree list
+cd ../status-hotfix
+git status
+#! perl -pi -e 's/All systems operational\./All systems operational. Last incident: none./' index.html
+# date 2026-11-05 10:00:00 +0100
+git commit -a -m "Show last incident"
+cd ../status-page
+git log --oneline -2 hotfix
+git worktree remove ../status-hotfix
+git worktree list
+# 11.6 Cherry-pick
+git log --oneline --graph --all
+git switch release-1.0
+git log --oneline -2 main
+# date 2026-11-05 11:00:00 +0100
+git cherry-pick -x a20340f
+git log --oneline --graph --all
+git show --no-patch HEAD

@@ -1,0 +1,284 @@
+$ cd party-planner
+
+$ git log --oneline --graph --all
+* 41f0518 (HEAD -> main) Switch to chicken, adjust times, no gifts, red banner
+| * 0a38778 (new-times) Start later and finish at midnight
+|/  
+| * a2ce0d3 (new-banner) Make the banner gold
+|/  
+| * b9dafa0 (drop-invite) Remove paper invite: we are using email
+|/  
+| * 1ed6db9 (vegan-menu) Make the main course vegan
+|/  
+* 4af3ffe Plan Ben's party
+
+$ git merge vegan-menu
+Auto-merging menu.md
+CONFLICT (content): Merge conflict in menu.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   menu.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ cat menu.md
+# Menu
+
+Starter: samosas
+<<<<<<< HEAD
+Main: chicken curry
+=======
+Main: chickpea curry
+>>>>>>> vegan-menu
+Dessert: mango kulfi
+
+$ git diff
+diff --cc menu.md
+index ddb0e61,8834c24..0000000
+--- a/menu.md
++++ b/menu.md
+@@@ -1,5 -1,5 +1,9 @@@
+  # Menu
+  
+  Starter: samosas
+++<<<<<<< HEAD
+ +Main: chicken curry
+++=======
++ Main: chickpea curry
+++>>>>>>> vegan-menu
+  Dessert: mango kulfi
+
+$ cat menu.md
+# Menu
+
+Starter: samosas
+Main: chickpea curry, with chicken curry on request
+Dessert: mango kulfi
+
+$ git add menu.md
+
+$ git status
+On branch main
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+	modified:   menu.md
+
+
+$ git commit --no-edit
+[main deedc10] Merge branch 'vegan-menu'
+
+$ git log --oneline --graph -4
+*   deedc10 (HEAD -> main) Merge branch 'vegan-menu'
+|\  
+| * 1ed6db9 (vegan-menu) Make the main course vegan
+* | 41f0518 Switch to chicken, adjust times, no gifts, red banner
+|/  
+* 4af3ffe Plan Ben's party
+
+$ git merge new-times
+Auto-merging schedule.md
+CONFLICT (content): Merge conflict in schedule.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ cat schedule.md
+# Schedule
+
+<<<<<<< HEAD
+18:00 Guests arrive
+19:30 Dinner
+20:30 Speeches
+21:00 Music
+23:30 Close
+=======
+18:30 Guests arrive
+19:00 Dinner
+20:30 Speeches (short ones)
+21:00 Music
+00:00 Close
+>>>>>>> new-times
+
+$ git merge --abort
+
+$ git status --short
+
+$ git config merge.conflictStyle zdiff3
+
+$ git merge new-times
+Auto-merging schedule.md
+CONFLICT (content): Merge conflict in schedule.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ cat schedule.md
+# Schedule
+
+<<<<<<< HEAD
+18:00 Guests arrive
+19:30 Dinner
+20:30 Speeches
+||||||| 4af3ffe
+18:00 Guests arrive
+19:00 Dinner
+20:30 Speeches
+=======
+18:30 Guests arrive
+19:00 Dinner
+20:30 Speeches (short ones)
+>>>>>>> new-times
+21:00 Music
+<<<<<<< HEAD
+23:30 Close
+||||||| 4af3ffe
+23:00 Close
+=======
+00:00 Close
+>>>>>>> new-times
+
+$ git diff
+diff --cc schedule.md
+index ed7a6c3,1e3fb4e..0000000
+--- a/schedule.md
++++ b/schedule.md
+@@@ -1,7 -1,7 +1,23 @@@
+  # Schedule
+  
+++<<<<<<< HEAD
+ +18:00 Guests arrive
+ +19:30 Dinner
+ +20:30 Speeches
+++||||||| 4af3ffe
+++18:00 Guests arrive
+++19:00 Dinner
+++20:30 Speeches
+++=======
++ 18:30 Guests arrive
++ 19:00 Dinner
++ 20:30 Speeches (short ones)
+++>>>>>>> new-times
+  21:00 Music
+++<<<<<<< HEAD
+ +23:30 Close
+++||||||| 4af3ffe
+++23:00 Close
+++=======
++ 00:00 Close
+++>>>>>>> new-times
+
+$ git checkout --conflict=merge schedule.md
+Recreated 1 merge conflict
+
+$ cat schedule.md
+# Schedule
+
+<<<<<<< ours
+18:00 Guests arrive
+19:30 Dinner
+20:30 Speeches
+21:00 Music
+23:30 Close
+=======
+18:30 Guests arrive
+19:00 Dinner
+20:30 Speeches (short ones)
+21:00 Music
+00:00 Close
+>>>>>>> theirs
+
+$ git add schedule.md
+
+$ git commit --no-edit
+[main 8cae5a8] Merge branch 'new-times'
+
+$ git merge drop-invite
+CONFLICT (modify/delete): invite.txt deleted in drop-invite and modified in HEAD.  Version HEAD of invite.txt left in tree.
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status --short
+UD invite.txt
+
+$ git rm invite.txt
+rm 'invite.txt'
+
+$ git commit --no-edit
+[main dd3e3de] Merge branch 'drop-invite'
+
+$ git merge new-banner
+warning: Cannot merge binary files: banner.bin (HEAD vs. new-banner)
+Auto-merging banner.bin
+CONFLICT (content): Merge conflict in banner.bin
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status --short
+UU banner.bin
+
+$ git restore --theirs banner.bin
+
+$ git add banner.bin
+
+$ git commit --no-edit
+[main 2d1ae14] Merge branch 'new-banner'
+
+$ git log --oneline --graph -9
+*   2d1ae14 (HEAD -> main) Merge branch 'new-banner'
+|\  
+| * a2ce0d3 (new-banner) Make the banner gold
+* |   dd3e3de Merge branch 'drop-invite'
+|\ \  
+| * | b9dafa0 (drop-invite) Remove paper invite: we are using email
+| |/  
+* |   8cae5a8 Merge branch 'new-times'
+|\ \  
+| * | 0a38778 (new-times) Start later and finish at midnight
+| |/  
+* |   deedc10 Merge branch 'vegan-menu'
+|\ \  
+| * | 1ed6db9 (vegan-menu) Make the main course vegan
+| |/  
+* / 41f0518 Switch to chicken, adjust times, no gifts, red banner
+|/  
+
+$ git config rerere.enabled true
+
+$ git switch -c practice 41f0518
+Switched to a new branch 'practice'
+
+$ git merge vegan-menu
+Auto-merging menu.md
+CONFLICT (content): Merge conflict in menu.md
+Recorded preimage for 'menu.md'
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git add menu.md
+
+$ git commit --no-edit
+Recorded resolution for 'menu.md'.
+[practice 8eb9dae] Merge branch 'vegan-menu' into practice
+
+$ git reset --hard HEAD~1
+HEAD is now at 41f0518 Switch to chicken, adjust times, no gifts, red banner
+
+$ git merge vegan-menu
+Auto-merging menu.md
+CONFLICT (content): Merge conflict in menu.md
+Resolved 'menu.md' using previous resolution.
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ cat menu.md
+# Menu
+
+Starter: samosas
+Main: chickpea curry, with chicken curry on request
+Dessert: mango kulfi
+
+$ git status --short
+UU menu.md
+

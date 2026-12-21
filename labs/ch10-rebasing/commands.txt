@@ -1,0 +1,47 @@
+# Chapter 10: rebasing.
+cd handbook
+git log --oneline --graph --all
+git switch onboarding
+# date 2026-10-04 10:00:00 +0000
+git rebase main
+git log --oneline --graph --all
+#! export GIT_SEQUENCE_EDITOR="perl -0pi -e 's/^pick (\w+) # Add onbording page\n(.*?)^pick (\w+) # Fix typo in onboarding page\n/reword \$1 # Add onbording page\nfixup \$3 # Fix typo in onboarding page\n\$2/ms; s/^pick (\w+) # wip\$/drop \$1 # wip/m'"
+#! export GIT_EDITOR="perl -pi -e 's/onbording/onboarding/ if \$. == 1'"
+git rebase -i main
+git log --oneline -4
+git show --stat HEAD~1
+ls
+#! export GIT_EDITOR=true
+#! unset GIT_SEQUENCE_EDITOR
+# 10.6 autosquash
+#! printf -- '- [ ] Set up your email signature\n' >> checklist.md
+git commit -a --fixup HEAD
+git log --oneline -3
+git rebase -i --autosquash main
+git log --oneline -3
+git show HEAD --stat
+# 10.7 Finishing: fast-forward main
+git switch main
+git merge --ff-only onboarding
+git log --oneline --graph -5
+# 10.8 Conflicts during a rebase
+git switch tone
+git rebase main
+git status
+cat holidays.md
+#! printf '# Holidays\n\nEveryone gets twenty-eight days of holiday a year.\nBook them in the team calendar.\n' > holidays.md
+git add holidays.md
+git rebase --continue
+git log --oneline -3
+# 10.9 Stacked branches
+git log --oneline --graph main api-docs-2
+git switch api-docs-2
+git rebase --update-refs main
+git log --oneline --graph main api-docs-2
+git branch -v
+# 10.10 Getting back
+git reflog -3
+git reset --hard ORIG_HEAD
+git reflog -2 api-docs-1
+git branch -f api-docs-1 api-docs-1@{1}
+git log --oneline --graph -4

@@ -1,0 +1,198 @@
+$ cd garden-planner
+
+$ git log --oneline --graph --all
+* da090bd (water-schedule) fix
+* e7ecebe wip
+* c411dfe Start watering notes
+| * d89d338 (add-tomatoes) Give tomatoes bed 3
+| * 0791f37 Add tomato notes
+|/  
+| * 06f6f57 (add-herbs) Add herb list
+|/  
+* e3631a5 (HEAD -> main) Name the gardeners
+* f8e73ca Add README
+* 5293c0f Start garden plan
+
+$ git switch main
+Already on 'main'
+
+$ git merge add-herbs
+Updating e3631a5..06f6f57
+Fast-forward
+ herbs.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+ create mode 100644 herbs.md
+
+$ git log --oneline --graph --all
+* da090bd (water-schedule) fix
+* e7ecebe wip
+* c411dfe Start watering notes
+| * d89d338 (add-tomatoes) Give tomatoes bed 3
+| * 0791f37 Add tomato notes
+|/  
+| * 06f6f57 (HEAD -> main, add-herbs) Add herb list
+|/  
+* e3631a5 Name the gardeners
+* f8e73ca Add README
+* 5293c0f Start garden plan
+
+$ git merge-base main add-tomatoes
+e3631a5de03343690618783f37f10cec9aef8d2c
+
+$ git log --oneline main..add-tomatoes
+d89d338 (add-tomatoes) Give tomatoes bed 3
+0791f37 Add tomato notes
+
+$ git log --oneline add-tomatoes..main
+06f6f57 (HEAD -> main, add-herbs) Add herb list
+
+$ git log --oneline --left-right main...add-tomatoes
+> d89d338 (add-tomatoes) Give tomatoes bed 3
+> 0791f37 Add tomato notes
+< 06f6f57 (HEAD -> main, add-herbs) Add herb list
+
+$ git diff --stat main...add-tomatoes
+ plan.md     | 1 +
+ tomatoes.md | 3 +++
+ 2 files changed, 4 insertions(+)
+
+$ git merge add-tomatoes
+Merge made by the 'ort' strategy.
+ plan.md     | 1 +
+ tomatoes.md | 3 +++
+ 2 files changed, 4 insertions(+)
+ create mode 100644 tomatoes.md
+
+$ git log --oneline --graph -6
+*   8adc3ab (HEAD -> main) Merge branch 'add-tomatoes'
+|\  
+| * d89d338 (add-tomatoes) Give tomatoes bed 3
+| * 0791f37 Add tomato notes
+* | 06f6f57 (add-herbs) Add herb list
+|/  
+* e3631a5 Name the gardeners
+* f8e73ca Add README
+
+$ git show --stat HEAD
+commit 8adc3ab571cf70f1e87b6c1e3daf0a5b01176683 (HEAD -> main)
+Merge: 06f6f57 d89d338
+Author: Alex Kim <alex@example.com>
+Date:   Tue Aug 4 09:00:00 2026 +0800
+
+    Merge branch 'add-tomatoes'
+
+ plan.md     | 1 +
+ tomatoes.md | 3 +++
+ 2 files changed, 4 insertions(+)
+
+$ git log --oneline -1 HEAD^1
+06f6f57 (add-herbs) Add herb list
+
+$ git log --oneline -1 HEAD^2
+d89d338 (add-tomatoes) Give tomatoes bed 3
+
+$ git branch --merged
+  add-herbs
+  add-tomatoes
+* main
+
+$ git branch -d add-herbs add-tomatoes
+Deleted branch add-herbs (was 06f6f57).
+Deleted branch add-tomatoes (was d89d338).
+
+$ git merge --ff-only water-schedule
+hint: Diverging branches can't be fast-forwarded, you need to either:
+hint:
+hint: 	git merge --no-ff
+hint:
+hint: or:
+hint:
+hint: 	git rebase
+hint:
+hint: Disable this message with "git config set advice.diverging false"
+fatal: Not possible to fast-forward, aborting.
+
+$ git merge --squash water-schedule
+Automatic merge went well; stopped before committing as requested
+Squash commit -- not updating HEAD
+
+$ git status --short
+A  water.md
+
+$ git commit -m "Add watering schedule"
+[main e2c196b] Add watering schedule
+ 1 file changed, 4 insertions(+)
+ create mode 100644 water.md
+
+$ git log --oneline --graph -5
+* e2c196b (HEAD -> main) Add watering schedule
+*   8adc3ab Merge branch 'add-tomatoes'
+|\  
+| * d89d338 Give tomatoes bed 3
+| * 0791f37 Add tomato notes
+* | 06f6f57 Add herb list
+|/  
+
+$ git branch -d water-schedule
+error: the branch 'water-schedule' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D water-schedule'
+hint: Disable this message with "git config set advice.forceDeleteBranch false"
+
+$ git branch -D water-schedule
+Deleted branch water-schedule (was da090bd).
+
+$ git switch -c add-compost
+Switched to a new branch 'add-compost'
+
+$ git add compost.md
+
+$ git commit -m "Add compost notes"
+[add-compost a3c34f4] Add compost notes
+ 1 file changed, 3 insertions(+)
+ create mode 100644 compost.md
+
+$ git switch main
+Switched to branch 'main'
+
+$ git merge --no-ff -m "Merge branch 'add-compost'" add-compost
+Merge made by the 'ort' strategy.
+ compost.md | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 compost.md
+
+$ git log --oneline --graph -4
+*   7a8da8d (HEAD -> main) Merge branch 'add-compost'
+|\  
+| * a3c34f4 (add-compost) Add compost notes
+|/  
+* e2c196b Add watering schedule
+*   8adc3ab Merge branch 'add-tomatoes'
+|\  
+
+$ git log --oneline --first-parent
+7a8da8d (HEAD -> main) Merge branch 'add-compost'
+e2c196b Add watering schedule
+8adc3ab Merge branch 'add-tomatoes'
+06f6f57 Add herb list
+e3631a5 Name the gardeners
+f8e73ca Add README
+5293c0f Start garden plan
+
+$ git revert -m 1 --no-edit HEAD
+[main fe5cc83] Revert "Merge branch 'add-compost'"
+ Date: Wed Aug 5 09:00:00 2026 +0800
+ 1 file changed, 3 deletions(-)
+ delete mode 100644 compost.md
+
+$ git log --oneline -3
+fe5cc83 (HEAD -> main) Revert "Merge branch 'add-compost'"
+7a8da8d Merge branch 'add-compost'
+a3c34f4 (add-compost) Add compost notes
+
+$ ls
+README.md
+herbs.md
+plan.md
+tomatoes.md
+water.md
+

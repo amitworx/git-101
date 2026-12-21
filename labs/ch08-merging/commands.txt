@@ -1,0 +1,41 @@
+# Chapter 8: merging.
+cd garden-planner
+git log --oneline --graph --all
+git switch main
+git merge add-herbs
+git log --oneline --graph --all
+git merge-base main add-tomatoes
+git log --oneline main..add-tomatoes
+git log --oneline add-tomatoes..main
+git log --oneline --left-right main...add-tomatoes
+git diff --stat main...add-tomatoes
+# date 2026-08-04 09:00:00 +0800
+git merge add-tomatoes
+git log --oneline --graph -6
+git show --stat HEAD
+git log --oneline -1 HEAD^1
+git log --oneline -1 HEAD^2
+git branch --merged
+git branch -d add-herbs add-tomatoes
+git merge --ff-only water-schedule
+git merge --squash water-schedule
+git status --short
+# date 2026-08-04 09:30:00 +0800
+git commit -m "Add watering schedule"
+git log --oneline --graph -5
+git branch -d water-schedule
+git branch -D water-schedule
+git switch -c add-compost
+#! printf '# Compost\n\nGreen and brown layers, turned monthly.\n' > compost.md
+git add compost.md
+# date 2026-08-05 08:00:00 +0800
+git commit -m "Add compost notes"
+git switch main
+# date 2026-08-05 08:10:00 +0800
+git merge --no-ff -m "Merge branch 'add-compost'" add-compost
+git log --oneline --graph -4
+git log --oneline --first-parent
+# date 2026-08-05 09:00:00 +0800
+git revert -m 1 --no-edit HEAD
+git log --oneline -3
+ls

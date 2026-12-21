@@ -1,0 +1,56 @@
+# Chapter 9: conflicts.
+cd party-planner
+git log --oneline --graph --all
+# 9.2 A simple conflict
+git merge vegan-menu
+git status
+cat menu.md
+git diff
+#! printf '# Menu\n\nStarter: samosas\nMain: chickpea curry, with chicken curry on request\nDessert: mango kulfi\n' > menu.md
+cat menu.md
+git add menu.md
+git status
+# date 2026-09-03 09:00:00 +0530
+git commit --no-edit
+git log --oneline --graph -4
+# 9.4 Several hunks, and zdiff3
+git merge new-times
+cat schedule.md
+git merge --abort
+git status --short
+git config merge.conflictStyle zdiff3
+git merge new-times
+cat schedule.md
+git diff
+git checkout --conflict=merge schedule.md
+cat schedule.md
+#! printf '# Schedule\n\n18:30 Guests arrive\n19:30 Dinner\n20:30 Speeches (short ones)\n21:00 Music\n00:00 Close\n' > schedule.md
+git add schedule.md
+# date 2026-09-03 09:10:00 +0530
+git commit --no-edit
+# 9.6 Modify/delete
+git merge drop-invite
+git status --short
+git rm invite.txt
+# date 2026-09-03 09:20:00 +0530
+git commit --no-edit
+# 9.7 Binary files: choose a side
+git merge new-banner
+git status --short
+git restore --theirs banner.bin
+git add banner.bin
+# date 2026-09-03 09:30:00 +0530
+git commit --no-edit
+git log --oneline --graph -9
+# 9.9 rerere
+git config rerere.enabled true
+git switch -c practice 41f0518
+git merge vegan-menu
+#! printf '# Menu\n\nStarter: samosas\nMain: chickpea curry, with chicken curry on request\nDessert: mango kulfi\n' > menu.md
+git add menu.md
+# date 2026-09-03 10:00:00 +0530
+git commit --no-edit
+git reset --hard HEAD~1
+git merge vegan-menu
+cat menu.md
+git status --short

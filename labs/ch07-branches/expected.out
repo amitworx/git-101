@@ -1,0 +1,170 @@
+$ cd bookshelf
+
+$ git log --oneline
+5d856f1 (HEAD -> main) Add README
+fe56eea Add Middlemarch
+59f2ed9 Start reading list
+
+$ git branch
+* main
+
+$ cat .git/HEAD
+ref: refs/heads/main
+
+$ git rev-parse main
+5d856f1d8fcad7b257193f8528d8c5160fd1facf
+
+$ git branch add-ratings
+
+$ git branch
+  add-ratings
+* main
+
+$ git log --oneline --graph --all
+* 5d856f1 (HEAD -> main, add-ratings) Add README
+* fe56eea Add Middlemarch
+* 59f2ed9 Start reading list
+
+$ git switch add-ratings
+Switched to branch 'add-ratings'
+
+$ git branch
+* add-ratings
+  main
+
+$ cat .git/HEAD
+ref: refs/heads/add-ratings
+
+$ git commit -a -m "Rate every book out of 5"
+[add-ratings 2568f67] Rate every book out of 5
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+$ git commit -a -m "Explain ratings in README"
+[add-ratings b2a6018] Explain ratings in README
+ 1 file changed, 2 insertions(+)
+
+$ git log --oneline --graph --all
+* b2a6018 (HEAD -> add-ratings) Explain ratings in README
+* 2568f67 Rate every book out of 5
+* 5d856f1 (main) Add README
+* fe56eea Add Middlemarch
+* 59f2ed9 Start reading list
+
+$ git switch main
+Switched to branch 'main'
+
+$ cat books.md
+# Books I have read
+
+- The Hobbit
+- Dune
+- Middlemarch
+
+$ git commit -a -m "Add Beloved"
+[main 3679370] Add Beloved
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline --graph --all
+* 3679370 (HEAD -> main) Add Beloved
+| * b2a6018 (add-ratings) Explain ratings in README
+| * 2568f67 Rate every book out of 5
+|/  
+* 5d856f1 Add README
+* fe56eea Add Middlemarch
+* 59f2ed9 Start reading list
+
+$ git switch -c fix-readme
+Switched to a new branch 'fix-readme'
+
+$ git commit -a -m "Say books are in reading order"
+[fix-readme 8b30f4d] Say books are in reading order
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git switch main
+Switched to branch 'main'
+
+$ git branch -v
+  add-ratings b2a6018 Explain ratings in README
+  fix-readme  8b30f4d Say books are in reading order
+* main        3679370 Add Beloved
+
+$ git branch --merged
+* main
+
+$ git branch --no-merged
+  add-ratings
+  fix-readme
+
+$ git branch -d fix-readme
+error: the branch 'fix-readme' is not fully merged
+hint: If you are sure you want to delete it, run 'git branch -D fix-readme'
+hint: Disable this message with "git config set advice.forceDeleteBranch false"
+
+$ git branch -D fix-readme
+Deleted branch fix-readme (was 8b30f4d).
+
+$ git branch -m add-ratings ratings
+
+$ git branch
+* main
+  ratings
+
+$ git switch ratings
+error: Your local changes to the following files would be overwritten by checkout:
+	books.md
+Please commit your changes or stash them before you switch branches.
+Aborting
+
+$ git status --short
+ M books.md
+
+$ git restore books.md
+
+$ git switch --detach HEAD~1
+HEAD is now at 5d856f1 Add README
+
+$ git status
+HEAD detached at 5d856f1
+nothing to commit, working tree clean
+
+$ git commit -a -m "Try adding Emma"
+[detached HEAD 3ce9141] Try adding Emma
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline --graph --all
+* 3ce9141 (HEAD) Try adding Emma
+| * 3679370 (main) Add Beloved
+|/  
+| * b2a6018 (ratings) Explain ratings in README
+| * 2568f67 Rate every book out of 5
+|/  
+* 5d856f1 Add README
+* fe56eea Add Middlemarch
+* 59f2ed9 Start reading list
+
+$ git switch main
+Warning: you are leaving 1 commit behind, not connected to
+any of your branches:
+
+  3ce9141 Try adding Emma
+
+If you want to keep it by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 3ce9141
+
+Switched to branch 'main'
+
+$ git branch try-emma 3ce9141
+
+$ git log --oneline --graph --all
+* 3ce9141 (try-emma) Try adding Emma
+| * 3679370 (HEAD -> main) Add Beloved
+|/  
+| * b2a6018 (ratings) Explain ratings in README
+| * 2568f67 Rate every book out of 5
+|/  
+* 5d856f1 Add README
+* fe56eea Add Middlemarch
+* 59f2ed9 Start reading list
+
