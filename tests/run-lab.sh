@@ -59,6 +59,14 @@ actual="$work/actual.out"
 perl -pi -e 's/^.*\r(?=[^\r\n])//' "$actual"
 
 # Hide the temporary paths so the transcript is the same on every machine.
+# The same folder can also appear under another name: /private/var/... on
+# macOS, or a long or short Windows path on CI runners. The mktemp folder
+# name is unique, so mask any path that ends in it.
+GIT101_TMPNAME="$(basename "$work")" perl -pi -e '
+  my $b = quotemeta $ENV{GIT101_TMPNAME};
+  s{(?<![A-Za-z0-9_])(?:[A-Za-z]:)?[A-Za-z0-9_~./\\-]*[/\\]$b[/\\]playground}{~/git-101/playground}g;
+  s{(?<![A-Za-z0-9_])(?:[A-Za-z]:)?[A-Za-z0-9_~./\\-]*[/\\]$b[/\\]home}{~}g;
+' "$actual"
 paths=("$work")
 if command -v cygpath >/dev/null 2>&1; then paths+=("$(cygpath -m "$work")"); fi
 for w in "${paths[@]}"; do

@@ -53,6 +53,7 @@ jobs:
       - name: The script runs
         run: sh recipes.sh
 TXT
+chmod +x recipes.sh .githooks/pre-commit .githooks/commit-msg
 git add --all
 git update-index --chmod=+x recipes.sh .githooks/pre-commit .githooks/commit-msg
 commit_at "2026-11-01 09:00:00 +0000" "feat: start the recipe box with hooks and CI"
