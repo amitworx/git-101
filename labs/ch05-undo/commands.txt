@@ -1,0 +1,63 @@
+# Chapter 5: undoing things.
+cd camp-trip
+git log --oneline
+# 5.2 Discard a change in the working tree
+#! printf -- '- Hammock\n- Inflatable flamingo\n' >> packing.md
+git status --short
+git diff
+git restore packing.md
+git status --short
+# 5.3 Unstage
+#! printf -- '- Marshmallows\n' >> food.md
+#! printf 'PASSWORD=hunter2\n' > secrets.env
+git add .
+git status --short
+git restore --staged secrets.env
+git status --short
+#! rm secrets.env
+# 5.4 Amend the last commit
+# date 2026-06-01 09:30:00 +0000
+git commit -m "Add marshmalows"
+git commit --amend -m "Add marshmallows to food list"
+git log --oneline -2
+#! printf -- '- Hot chocolate\n' >> food.md
+git add food.md
+git commit --amend --no-edit
+git show --stat HEAD
+# 5.5 Reset: move the branch
+# date 2026-06-01 09:40:00 +0000
+#! printf -- '- First-aid kit\n' >> packing.md
+git commit -a -m "Pack first aid"
+git log --oneline -3
+git reset --soft HEAD~1
+git log --oneline -2
+git status --short
+git commit -m "Pack a first-aid kit"
+git log --oneline -2
+git reset --mixed HEAD~1
+git log --oneline -2
+git status --short
+git diff
+# date 2026-06-01 09:45:00 +0000
+git commit -a -m "Pack a first-aid kit"
+git log --oneline -3
+# 5.6 Reset --hard, and getting it back
+#! printf 'Monday: rest.\n' >> plan.md
+git status --short
+git reset --hard HEAD~1
+git log --oneline -2
+git status --short
+git reflog -4
+git reset --hard HEAD@{1}
+git log --oneline -2
+# 5.7 Revert
+# date 2026-06-01 09:50:00 +0000
+git revert --no-edit HEAD~1
+git log --oneline -3
+git show HEAD
+# 5.8 Restore an old version of one file
+git restore --source=978f530 packing.md
+git status --short
+git diff
+git restore packing.md
+git status --short

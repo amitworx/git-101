@@ -1,0 +1,201 @@
+$ cd camp-trip
+
+$ git log --oneline
+ebaa7f0 (HEAD -> main) Add food list
+993227e Pack a head torch
+978f530 Add packing list and plan
+
+$ git status --short
+ M packing.md
+
+$ git diff
+diff --git a/packing.md b/packing.md
+index ebc5f5d..41aac30 100644
+--- a/packing.md
++++ b/packing.md
+@@ -4,3 +4,5 @@
+ - Sleeping bag
+ - Stove
+ - Head torch
++- Hammock
++- Inflatable flamingo
+
+$ git restore packing.md
+
+$ git status --short
+
+$ git add .
+
+$ git status --short
+M  food.md
+A  secrets.env
+
+$ git restore --staged secrets.env
+
+$ git status --short
+M  food.md
+?? secrets.env
+
+$ git commit -m "Add marshmalows"
+[main 9d2ce47] Add marshmalows
+ 1 file changed, 1 insertion(+)
+
+$ git commit --amend -m "Add marshmallows to food list"
+[main f9a5778] Add marshmallows to food list
+ Date: Mon Jun 1 09:30:00 2026 +0000
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline -2
+f9a5778 (HEAD -> main) Add marshmallows to food list
+ebaa7f0 Add food list
+
+$ git add food.md
+
+$ git commit --amend --no-edit
+[main 0f394b0] Add marshmallows to food list
+ Date: Mon Jun 1 09:30:00 2026 +0000
+ 1 file changed, 2 insertions(+)
+
+$ git show --stat HEAD
+commit 0f394b060d2989c0250cb99db3bc75d0c844b899 (HEAD -> main)
+Author: Alex Kim <alex@example.com>
+Date:   Mon Jun 1 09:30:00 2026 +0000
+
+    Add marshmallows to food list
+
+ food.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+$ git commit -a -m "Pack first aid"
+[main 302aa37] Pack first aid
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline -3
+302aa37 (HEAD -> main) Pack first aid
+0f394b0 Add marshmallows to food list
+ebaa7f0 Add food list
+
+$ git reset --soft HEAD~1
+
+$ git log --oneline -2
+0f394b0 (HEAD -> main) Add marshmallows to food list
+ebaa7f0 Add food list
+
+$ git status --short
+M  packing.md
+
+$ git commit -m "Pack a first-aid kit"
+[main 342c95e] Pack a first-aid kit
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline -2
+342c95e (HEAD -> main) Pack a first-aid kit
+0f394b0 Add marshmallows to food list
+
+$ git reset --mixed HEAD~1
+Unstaged changes after reset:
+M	packing.md
+
+$ git log --oneline -2
+0f394b0 (HEAD -> main) Add marshmallows to food list
+ebaa7f0 Add food list
+
+$ git status --short
+ M packing.md
+
+$ git diff
+diff --git a/packing.md b/packing.md
+index ebc5f5d..5b0d17b 100644
+--- a/packing.md
++++ b/packing.md
+@@ -4,3 +4,4 @@
+ - Sleeping bag
+ - Stove
+ - Head torch
++- First-aid kit
+
+$ git commit -a -m "Pack a first-aid kit"
+[main bdaabde] Pack a first-aid kit
+ 1 file changed, 1 insertion(+)
+
+$ git log --oneline -3
+bdaabde (HEAD -> main) Pack a first-aid kit
+0f394b0 Add marshmallows to food list
+ebaa7f0 Add food list
+
+$ git status --short
+ M plan.md
+
+$ git reset --hard HEAD~1
+HEAD is now at 0f394b0 Add marshmallows to food list
+
+$ git log --oneline -2
+0f394b0 (HEAD -> main) Add marshmallows to food list
+ebaa7f0 Add food list
+
+$ git status --short
+
+$ git reflog -4
+0f394b0 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1
+bdaabde HEAD@{1}: commit: Pack a first-aid kit
+0f394b0 (HEAD -> main) HEAD@{2}: reset: moving to HEAD~1
+342c95e HEAD@{3}: commit: Pack a first-aid kit
+
+$ git reset --hard HEAD@{1}
+HEAD is now at bdaabde Pack a first-aid kit
+
+$ git log --oneline -2
+bdaabde (HEAD -> main) Pack a first-aid kit
+0f394b0 Add marshmallows to food list
+
+$ git revert --no-edit HEAD~1
+[main 2ea19a3] Revert "Add marshmallows to food list"
+ Date: Mon Jun 1 09:50:00 2026 +0000
+ 1 file changed, 2 deletions(-)
+
+$ git log --oneline -3
+2ea19a3 (HEAD -> main) Revert "Add marshmallows to food list"
+bdaabde Pack a first-aid kit
+0f394b0 Add marshmallows to food list
+
+$ git show HEAD
+commit 2ea19a35d310cf5ea0bcc68bcf610d192036648c (HEAD -> main)
+Author: Alex Kim <alex@example.com>
+Date:   Mon Jun 1 09:50:00 2026 +0000
+
+    Revert "Add marshmallows to food list"
+    
+    This reverts commit 0f394b060d2989c0250cb99db3bc75d0c844b899.
+
+diff --git a/food.md b/food.md
+index 4c7ccf1..058aa97 100644
+--- a/food.md
++++ b/food.md
+@@ -3,5 +3,3 @@
+ - Porridge oats
+ - Pasta
+ - Chocolate
+-- Marshmallows
+-- Hot chocolate
+
+$ git restore --source=978f530 packing.md
+
+$ git status --short
+ M packing.md
+
+$ git diff
+diff --git a/packing.md b/packing.md
+index 5b0d17b..d81276c 100644
+--- a/packing.md
++++ b/packing.md
+@@ -3,5 +3,3 @@
+ - Tent
+ - Sleeping bag
+ - Stove
+-- Head torch
+-- First-aid kit
+
+$ git restore packing.md
+
+$ git status --short
+

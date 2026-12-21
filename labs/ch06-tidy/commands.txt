@@ -1,0 +1,44 @@
+# Chapter 6: ignoring, removing, moving and cleaning.
+cd weather-widget
+git status --short
+git ls-files
+#! printf '# Dependencies, installed by npm\nnode_modules/\n\n# Build output\nbuild/\n\n# Secrets\n.env\n\n# Logs and scratch files\n*.log\n*.tmp\n\n# Operating system clutter\n.DS_Store\nThumbs.db\n' > .gitignore
+cat .gitignore
+git status --short
+git status --short --ignored
+git check-ignore -v build/widget.min.js .env error.log
+git check-ignore -v src/widget.js
+git rm -r --cached node_modules .DS_Store debug.log
+git status --short
+git add .gitignore
+# date 2026-06-12 10:00:00 +0100
+git commit -m "Stop tracking dependencies, logs and OS files"
+git ls-files
+ls
+#! printf '!keep.log\n' >> .gitignore
+#! printf 'important\n' > keep.log
+git status --short
+#! git restore .gitignore
+#! rm keep.log
+git mv src/api.js src/forecast-api.js
+git status --short
+git rm package.json
+git status --short
+git restore --staged package.json
+git restore package.json
+git status --short
+# date 2026-06-12 10:05:00 +0100
+git commit -m "Rename api.js to forecast-api.js"
+#! printf 'draft\n' > ideas.txt
+#! mkdir -p scratch && printf 'x\n' > scratch/test.js
+git status --short
+git clean -n
+git clean -nd
+git clean -fd
+#! printf 'draft two\n' > ideas.txt
+git status --short
+git clean -ndX
+git clean -ndx
+#! printf '* text=auto\n*.sh text eol=lf\n*.bat text eol=crlf\n*.png binary\n' > .gitattributes
+cat .gitattributes
+git check-attr text eol -- deploy.sh logo.png README.md

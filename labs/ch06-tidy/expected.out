@@ -1,0 +1,169 @@
+$ cd weather-widget
+
+$ git status --short
+?? .env
+?? build/
+?? error.log
+?? notes.tmp
+
+$ git ls-files
+.DS_Store
+README.md
+debug.log
+node_modules/left-pad/index.js
+package.json
+src/api.js
+src/widget.js
+
+$ cat .gitignore
+# Dependencies, installed by npm
+node_modules/
+
+# Build output
+build/
+
+# Secrets
+.env
+
+# Logs and scratch files
+*.log
+*.tmp
+
+# Operating system clutter
+.DS_Store
+Thumbs.db
+
+$ git status --short
+?? .gitignore
+
+$ git status --short --ignored
+?? .gitignore
+!! .env
+!! build/
+!! error.log
+!! notes.tmp
+
+$ git check-ignore -v build/widget.min.js .env error.log
+.gitignore:5:build/	build/widget.min.js
+.gitignore:8:.env	.env
+.gitignore:11:*.log	error.log
+
+$ git check-ignore -v src/widget.js
+
+$ git rm -r --cached node_modules .DS_Store debug.log
+rm '.DS_Store'
+rm 'debug.log'
+rm 'node_modules/left-pad/index.js'
+
+$ git status --short
+D  .DS_Store
+D  debug.log
+D  node_modules/left-pad/index.js
+?? .gitignore
+
+$ git add .gitignore
+
+$ git commit -m "Stop tracking dependencies, logs and OS files"
+[main d1c7202] Stop tracking dependencies, logs and OS files
+ 4 files changed, 16 insertions(+), 4 deletions(-)
+ delete mode 100644 .DS_Store
+ create mode 100644 .gitignore
+ delete mode 100644 debug.log
+ delete mode 100644 node_modules/left-pad/index.js
+
+$ git ls-files
+.gitignore
+README.md
+package.json
+src/api.js
+src/widget.js
+
+$ ls
+README.md
+build
+debug.log
+error.log
+node_modules
+notes.tmp
+package.json
+src
+
+$ git status --short
+ M .gitignore
+?? keep.log
+
+$ git mv src/api.js src/forecast-api.js
+
+$ git status --short
+R  src/api.js -> src/forecast-api.js
+
+$ git rm package.json
+rm 'package.json'
+
+$ git status --short
+D  package.json
+R  src/api.js -> src/forecast-api.js
+
+$ git restore --staged package.json
+
+$ git restore package.json
+
+$ git status --short
+R  src/api.js -> src/forecast-api.js
+
+$ git commit -m "Rename api.js to forecast-api.js"
+[main e4397ec] Rename api.js to forecast-api.js
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename src/{api.js => forecast-api.js} (100%)
+
+$ git status --short
+?? ideas.txt
+?? scratch/
+
+$ git clean -n
+Would remove ideas.txt
+
+$ git clean -nd
+Would remove ideas.txt
+Would remove scratch/
+
+$ git clean -fd
+Removing ideas.txt
+Removing scratch/
+
+$ git status --short
+?? ideas.txt
+
+$ git clean -ndX
+Would remove .DS_Store
+Would remove .env
+Would remove build/
+Would remove debug.log
+Would remove error.log
+Would remove node_modules/
+Would remove notes.tmp
+
+$ git clean -ndx
+Would remove .DS_Store
+Would remove .env
+Would remove build/
+Would remove debug.log
+Would remove error.log
+Would remove ideas.txt
+Would remove node_modules/
+Would remove notes.tmp
+
+$ cat .gitattributes
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+*.png binary
+
+$ git check-attr text eol -- deploy.sh logo.png README.md
+deploy.sh: text: set
+deploy.sh: eol: lf
+logo.png: text: unset
+logo.png: eol: unspecified
+README.md: text: auto
+README.md: eol: unspecified
+
