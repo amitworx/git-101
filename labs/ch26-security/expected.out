@@ -1,0 +1,41 @@
+$ cd payments
+
+$ git config gpg.format ssh
+
+$ git config gpg.ssh.allowedSignersFile ../keys/allowed_signers
+
+$ git config user.signingkey ../keys/alex.pub
+
+$ git commit -q -a -S -m "Check the amount before paying"
+
+$ git -c user.signingkey=../keys/mallory.pub commit -q -a -S -m "Tidy the payment script"
+
+$ git commit -q -a --no-gpg-sign -m "Log every payment"
+
+$ git log --format="%G? %an <%ae>: %s"
+N Alex Kim <alex@example.com>: Log every payment
+U Alex Kim <alex@example.com>: Tidy the payment script
+G Alex Kim <alex@example.com>: Check the amount before paying
+N Alex Kim <alex@example.com>: Add payment script
+
+$ git verify-commit HEAD~1 >/dev/null 2>&1; echo "exit code $?"
+exit code 1
+
+$ git verify-commit HEAD~2 >/dev/null 2>&1; echo "exit code $?"
+exit code 0
+
+$ cd ..
+
+$ git clone --no-local --quiet payments payments-copy
+
+$ cd payments-copy
+
+$ git config core.hooksPath; echo "exit code $?"
+exit code 1
+
+$ cat .githooks/post-checkout
+#!/bin/sh
+echo "post-checkout hook ran"
+
+$ git config --global transfer.fsckObjects true
+

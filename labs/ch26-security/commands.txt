@@ -1,0 +1,23 @@
+# Chapter 26: security and trust.
+cd payments
+git config gpg.format ssh
+git config gpg.ssh.allowedSignersFile ../keys/allowed_signers
+git config user.signingkey ../keys/alex.pub
+#! echo 'echo "Checked amount"' >> pay.sh
+# date 2026-12-02 09:00:00 +0000
+git commit -q -a -S -m "Check the amount before paying"
+#! echo 'echo "Sent to attacker"' >> pay.sh
+# date 2026-12-03 09:00:00 +0000
+git -c user.signingkey=../keys/mallory.pub commit -q -a -S -m "Tidy the payment script"
+#! echo 'echo "Logged"' >> pay.sh
+# date 2026-12-04 09:00:00 +0000
+git commit -q -a --no-gpg-sign -m "Log every payment"
+git log --format="%G? %an <%ae>: %s"
+git verify-commit HEAD~1 >/dev/null 2>&1; echo "exit code $?"
+git verify-commit HEAD~2 >/dev/null 2>&1; echo "exit code $?"
+cd ..
+git clone --no-local --quiet payments payments-copy
+cd payments-copy
+git config core.hooksPath; echo "exit code $?"
+cat .githooks/post-checkout
+git config --global transfer.fsckObjects true
