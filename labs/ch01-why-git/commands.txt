@@ -1,0 +1,11 @@
+# Commands from section 1.8, run inside the practice repository.
+# cd spice-route
+ls -A
+git status
+git log --oneline
+git log -1
+git show --stat 82c826a
+git log --oneline -- recipes/dal.md
+git diff v0.1 main -- recipes/dal.md
+git shortlog -sn HEAD
+git show b1c3699:index.html

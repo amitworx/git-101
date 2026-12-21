@@ -1,0 +1,13 @@
+# Config used when the tests run, so captured output matches what a reader
+# sees in an interactive terminal (minus colour).
+[log]
+	decorate = short
+[color]
+	ui = never
+[core]
+	pager = cat
+	autocrlf = false
+[init]
+	defaultBranch = main
+[advice]
+	detachedHead = true

@@ -1,0 +1,76 @@
+$ ls -A
+.git
+README.md
+index.html
+recipes
+style.css
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+$ git log --oneline
+238aa81 (HEAD -> main) Add footer with contact address
+dfd1914 Add soaking time to dal recipe
+6bb0b15 Show recipe list as a grid
+e46286e Add masala chai recipe
+0eb4336 (tag: v0.1) Fix typo in dal cooking time
+82c826a Add dal recipe
+07502a9 Add stylesheet
+b1c3699 Add home page and README
+
+$ git log -1
+commit 238aa81bcf50f521f6aaaeac276c474ced1cc8fb (HEAD -> main)
+Author: Asha Rao <asha@example.com>
+Date:   Mon Mar 9 17:00:00 2026 +0530
+
+    Add footer with contact address
+
+$ git show --stat 82c826a
+commit 82c826a5d3e803222f55308aeb711593d0f8c2ea
+Author: Ben Okafor <ben@example.com>
+Date:   Tue Mar 3 18:05:00 2026 +0100
+
+    Add dal recipe
+
+ index.html     |  3 +++
+ recipes/dal.md | 15 +++++++++++++++
+ 2 files changed, 18 insertions(+)
+
+$ git log --oneline -- recipes/dal.md
+dfd1914 Add soaking time to dal recipe
+0eb4336 (tag: v0.1) Fix typo in dal cooking time
+82c826a Add dal recipe
+
+$ git diff v0.1 main -- recipes/dal.md
+diff --git a/recipes/dal.md b/recipes/dal.md
+index cdafd5b..3add48b 100644
+--- a/recipes/dal.md
++++ b/recipes/dal.md
+@@ -9,7 +9,7 @@ Serves 4. Cooking time: 25 minutes.
+ - 1 tsp cumin seeds
+ - Salt to taste
+ 
+-1. Rinse the lentils and boil them in 3 cups of water.
++1. Soak the lentils for 20 minutes, rinse, and boil them in 3 cups of water.
+ 2. Fry the cumin seeds, then the onion, until golden.
+ 3. Add the tomatoes and turmeric and cook until soft.
+ 4. Stir everything together and simmer for 5 minutes.
+
+$ git shortlog -sn HEAD
+     5	Asha Rao
+     3	Ben Okafor
+
+$ git show b1c3699:index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spice Route</title>
+</head>
+<body>
+  <h1>Spice Route</h1>
+  <p>Family recipes, written down before anyone forgets them.</p>
+</body>
+</html>
+
