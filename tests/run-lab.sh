@@ -45,14 +45,19 @@ actual="$work/actual.out"
       "") continue ;;
       "# cd "*) cd "$GIT101_PLAYGROUND/${line#\# cd }"; continue ;;
       "# date "*) export GIT_AUTHOR_DATE="${line#\# date }" GIT_COMMITTER_DATE="${line#\# date }"; continue ;;
-      "#! "*) eval "${line#\#! }" >/dev/null 2>&1; continue ;;
+      "#! "*)
+        if ! eval "${line#\#! }" >"$work/silent.log" 2>&1; then
+          { echo "silent step failed in $lab: ${line#\#! }"; cat "$work/silent.log"; } >&2
+          exit 1
+        fi
+        continue ;;
       "#"*) continue ;;
     esac
     printf '$ %s\n' "$line"
     eval "$line" 2>&1 || true
     printf '\n'
   done < "$labdir/commands.txt"
-) > "$actual"
+) > "$actual" || { echo "FAIL $lab (a step stopped the run)"; exit 1; }
 
 # Show progress lines the way a terminal does: only the text after the last
 # carriage return survives.
