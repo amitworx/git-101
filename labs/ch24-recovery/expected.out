@@ -1,0 +1,135 @@
+$ cd novel
+
+$ git log --oneline --graph --branches
+* 9f8ff08 (plot-twist) Add the crew's reaction
+* 7332d7a Reveal the thief
+* 1918cce (HEAD -> main, origin/main, origin/HEAD) Draft chapter 3
+* 1f3bc1a Draft chapter 2
+* 7474841 Draft chapter 1
+
+$ git branch -D plot-twist
+Deleted branch plot-twist (was 9f8ff08).
+
+$ git branch plot-twist 9f8ff08
+
+$ git log --oneline -2 plot-twist
+9f8ff08 (plot-twist) Add the crew's reaction
+7332d7a Reveal the thief
+
+$ git reset --hard HEAD~2
+HEAD is now at 7474841 Draft chapter 1
+
+$ git reflog -2
+7474841 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~2
+1918cce (origin/main, origin/HEAD) HEAD@{1}: reset: moving to HEAD
+
+$ git reset --hard HEAD@{1}
+HEAD is now at 1918cce Draft chapter 3
+
+$ git stash list
+stash@{0}: On main: Rewrite the opening line
+
+$ git stash drop
+Dropped refs/stash@{0} (3a0d0bb9cad6f0923c4f45ed14e3dcecf530f38a)
+
+$ git stash apply 3a0d0bb
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   chapter1.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+$ git diff
+diff --git a/chapter1.md b/chapter1.md
+index 69dfda3..0848c92 100644
+--- a/chapter1.md
++++ b/chapter1.md
+@@ -1,3 +1,3 @@
+ # Chapter 1
+ 
+-It was a dark and stormy night.
++It was a cold and silent night.
+
+$ git stash push -m "Rewrite the opening line"
+Saved working directory and index state On main: Rewrite the opening line
+
+$ git add ideas.md
+
+$ git reset --hard
+HEAD is now at 1918cce Draft chapter 3
+
+$ git status --short
+
+$ git fsck --lost-found
+dangling blob 6215fb2e38ffe0eef27e6097acc27390b9e40b62
+dangling commit 3a0d0bb9cad6f0923c4f45ed14e3dcecf530f38a
+
+$ git show 6215fb2
+Ideas: a second storm in chapter 4.
+
+$ git fetch
+From ~/git-101/playground/novel
+   1918cce..b333c62  main       -> origin/main
+
+$ git log --oneline --graph --branches --remotes -4
+* b333c62 (origin/main, origin/HEAD) Fix typo in chapter 2
+| * 9f8ff08 (plot-twist) Add the crew's reaction
+| * 7332d7a Reveal the thief
+|/  
+* 1918cce (HEAD -> main) Draft chapter 3
+
+$ git commit -a --amend -m "Draft chapter 3"
+[main 292411e] Draft chapter 3
+ Date: Tue Nov 3 09:00:00 2026 +0000
+ 1 file changed, 3 insertions(+)
+ create mode 100644 chapter3.md
+
+$ git push
+To ~/git-101/playground/novel.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to '~/git-101/playground/novel.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+$ git push --force-with-lease --force-if-includes
+To ~/git-101/playground/novel.git
+ ! [rejected]        main -> main (remote ref updated since checkout)
+error: failed to push some refs to '~/git-101/playground/novel.git'
+hint: Updates were rejected because the tip of the remote-tracking branch has
+hint: been updated since the last checkout. If you want to integrate the
+hint: remote changes, use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+$ git push --force
+To ~/git-101/playground/novel.git
+ + b333c62...292411e main -> main (forced update)
+
+$ git reflog show origin/main -3
+292411e (HEAD -> main, origin/main, origin/HEAD) refs/remotes/origin/main@{0}: update by push
+b333c62 refs/remotes/origin/main@{1}: fetch: fast-forward
+
+$ git log --oneline -1 origin/main@{1}
+b333c62 Fix typo in chapter 2
+
+$ git cherry-pick b333c62
+[main 1c2d180] Fix typo in chapter 2
+ Author: Sam Patel <sam@example.com>
+ Date: Fri Nov 6 09:00:00 2026 +0000
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git push
+To ~/git-101/playground/novel.git
+   292411e..1c2d180  main -> main
+
+$ git log --oneline -4
+1c2d180 (HEAD -> main, origin/main, origin/HEAD) Fix typo in chapter 2
+292411e Draft chapter 3
+1f3bc1a Draft chapter 2
+7474841 Draft chapter 1
+

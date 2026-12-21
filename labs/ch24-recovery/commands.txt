@@ -1,0 +1,33 @@
+# Chapter 24: recovering from disasters.
+cd novel
+git log --oneline --graph --branches
+git branch -D plot-twist
+git branch plot-twist 9f8ff08
+git log --oneline -2 plot-twist
+git reset --hard HEAD~2
+git reflog -2
+git reset --hard HEAD@{1}
+git stash list
+git stash drop
+git stash apply 3a0d0bb
+git diff
+git stash push -m "Rewrite the opening line"
+#! printf 'Ideas: a second storm in chapter 4.\n' > ideas.md
+git add ideas.md
+git reset --hard
+git status --short
+git fsck --lost-found
+git show 6215fb2
+git fetch
+git log --oneline --graph --branches --remotes -4
+#! perl -pi -e 's/Nobody saw/No one saw/' chapter3.md
+# date 2026-11-07 09:00:00 +0000
+git commit -a --amend -m "Draft chapter 3"
+git push
+git push --force-with-lease --force-if-includes
+git push --force
+git reflog show origin/main -3
+git log --oneline -1 origin/main@{1}
+git cherry-pick b333c62
+git push
+git log --oneline -4
