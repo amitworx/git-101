@@ -1,0 +1,24 @@
+# Chapter 23: refs, the reflog and packfiles.
+cd bird-log
+git show-ref
+git symbolic-ref HEAD
+find .git/refs -type f | sort
+git for-each-ref --format="%(refname:short) %(objecttype) %(objectname:short) %(subject)"
+git reflog
+git reset --hard HEAD~2
+git reflog -3
+git log --oneline -1 main@{1}
+git fsck
+git fsck --no-reflogs
+find .git/objects -type f | grep -c .
+git gc --quiet
+find .git/objects -type f | sort
+git fsck --no-reflogs
+git count-objects -v
+find .git/refs -type f | sort
+cat .git/packed-refs
+git rev-parse --show-ref-format
+git refs migrate --ref-format=reftable
+git rev-parse --show-ref-format
+cat .git/HEAD
+git log --oneline --all

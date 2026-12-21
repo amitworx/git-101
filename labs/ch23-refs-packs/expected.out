@@ -1,0 +1,95 @@
+$ cd bird-log
+
+$ git show-ref
+d0422b42f396b9f208c7728e86809c14f98a0a5b refs/heads/main
+8dbf84ff8ffbc42c225df47641c6c8199485bb47 refs/heads/owls
+f555218cf442f05c343dd95185197d0fa1ea5c88 refs/tags/v1
+
+$ git symbolic-ref HEAD
+refs/heads/main
+
+$ find .git/refs -type f | sort
+.git/refs/heads/main
+.git/refs/heads/owls
+.git/refs/tags/v1
+
+$ git for-each-ref --format="%(refname:short) %(objecttype) %(objectname:short) %(subject)"
+main commit d0422b4 Log a heron
+owls commit 8dbf84f Log a barn owl
+v1 tag f555218 First week
+
+$ git reflog
+d0422b4 (HEAD -> main) HEAD@{0}: commit: Log a heron
+c21056a HEAD@{1}: commit: Log a blackbird
+15a16d6 (tag: v1) HEAD@{2}: checkout: moving from owls to main
+8dbf84f (owls) HEAD@{3}: commit: Log a barn owl
+15a16d6 (tag: v1) HEAD@{4}: checkout: moving from main to owls
+15a16d6 (tag: v1) HEAD@{5}: commit: Log a wren
+56b9e50 HEAD@{6}: commit (initial): Log a robin
+
+$ git reset --hard HEAD~2
+HEAD is now at 15a16d6 Log a wren
+
+$ git reflog -3
+15a16d6 (HEAD -> main, tag: v1) HEAD@{0}: reset: moving to HEAD~2
+d0422b4 HEAD@{1}: commit: Log a heron
+c21056a HEAD@{2}: commit: Log a blackbird
+
+$ git log --oneline -1 main@{1}
+d0422b4 Log a heron
+
+$ git fsck
+
+$ git fsck --no-reflogs
+dangling commit d0422b42f396b9f208c7728e86809c14f98a0a5b
+
+$ find .git/objects -type f | grep -c .
+16
+
+$ git gc --quiet
+
+$ find .git/objects -type f | sort
+.git/objects/info/commit-graph
+.git/objects/info/packs
+.git/objects/pack/pack-20982c8a19b3c4469502e69c68b320392e6330e5.idx
+.git/objects/pack/pack-20982c8a19b3c4469502e69c68b320392e6330e5.pack
+.git/objects/pack/pack-20982c8a19b3c4469502e69c68b320392e6330e5.rev
+
+$ git fsck --no-reflogs
+dangling commit d0422b42f396b9f208c7728e86809c14f98a0a5b
+
+$ git count-objects -v
+count: 0
+size: 0
+in-pack: 16
+packs: 1
+size-pack: 2
+prune-packable: 0
+garbage: 0
+size-garbage: 0
+
+$ find .git/refs -type f | sort
+
+$ cat .git/packed-refs
+# pack-refs with: peeled fully-peeled sorted 
+15a16d6506a80e7dac15d573b01990c70a81d39e refs/heads/main
+8dbf84ff8ffbc42c225df47641c6c8199485bb47 refs/heads/owls
+f555218cf442f05c343dd95185197d0fa1ea5c88 refs/tags/v1
+^15a16d6506a80e7dac15d573b01990c70a81d39e
+
+$ git rev-parse --show-ref-format
+files
+
+$ git refs migrate --ref-format=reftable
+
+$ git rev-parse --show-ref-format
+reftable
+
+$ cat .git/HEAD
+ref: refs/heads/.invalid
+
+$ git log --oneline --all
+8dbf84f (owls) Log a barn owl
+15a16d6 (HEAD -> main, tag: v1) Log a wren
+56b9e50 Log a robin
+
