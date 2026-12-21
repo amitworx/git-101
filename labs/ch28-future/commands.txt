@@ -1,0 +1,18 @@
+# Chapter 28: where Git is heading.
+git init --object-format=sha256 --ref-format=reftable future
+cd future
+git rev-parse --show-object-format
+git rev-parse --show-ref-format
+echo "hello" | git hash-object --stdin
+#! echo "hello" > greeting.txt
+git add greeting.txt
+# date 2026-12-20 09:00:00 +0000
+git commit -m "Hello from the future"
+git log --oneline
+git cat-file -p HEAD
+git rev-parse HEAD
+cd ..
+echo "hello" | git hash-object --stdin
+git clone --quiet future future-copy
+git -C future-copy rev-parse --show-object-format
+git -C future-copy log --oneline

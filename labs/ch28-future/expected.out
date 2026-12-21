@@ -1,0 +1,47 @@
+$ git init --object-format=sha256 --ref-format=reftable future
+Initialized empty Git repository in ~/git-101/playground/future/.git/
+
+$ cd future
+
+$ git rev-parse --show-object-format
+sha256
+
+$ git rev-parse --show-ref-format
+reftable
+
+$ echo "hello" | git hash-object --stdin
+2cf8d83d9ee29543b34a87727421fdecb7e3f3a183d337639025de576db9ebb4
+
+$ git add greeting.txt
+
+$ git commit -m "Hello from the future"
+[main (root-commit) ceb49e4] Hello from the future
+ 1 file changed, 1 insertion(+)
+ create mode 100644 greeting.txt
+
+$ git log --oneline
+ceb49e4 (HEAD -> main) Hello from the future
+
+$ git cat-file -p HEAD
+tree 8521c87f7b261c9a15e060819920f8374c90bfbc43e41714a197661b0f110861
+author Alex Kim <alex@example.com> 1797757200 +0000
+committer Alex Kim <alex@example.com> 1797757200 +0000
+
+Hello from the future
+
+$ git rev-parse HEAD
+ceb49e471621b38be745cbd2cb48f34382d8e2dce0e6981b2edcacc7722cd7df
+
+$ cd ..
+
+$ echo "hello" | git hash-object --stdin
+ce013625030ba8dba906f756967f9e9ca394464a
+
+$ git clone --quiet future future-copy
+
+$ git -C future-copy rev-parse --show-object-format
+sha256
+
+$ git -C future-copy log --oneline
+ceb49e4 (HEAD -> main, origin/main, origin/HEAD) Hello from the future
+
