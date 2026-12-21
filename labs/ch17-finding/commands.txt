@@ -1,0 +1,35 @@
+# Chapter 17: finding anything in history.
+cd temperature
+git log --oneline
+cat lib/convert.sh
+bash ../check-temps.sh; echo "exit code $?"
+git grep -n "273"
+git grep -n "MAX_TEMP"
+git grep -n "MAX_TEMP" v1.0
+git log --oneline -S "MAX_TEMP"
+git log --oneline -S "273"
+git log --oneline -G "273"
+git log --oneline --grep="Kelvin"
+git log --oneline --author="Chen"
+git log --oneline -- lib/convert.sh
+git log --oneline --follow -- lib/convert.sh
+git log -L :c_to_f:lib/convert.sh --oneline -2
+git blame lib/convert.sh
+git blame -w -L 3,6 lib/convert.sh
+git rev-parse HEAD~2
+#! echo "# Reformat with four-space indentation" > .git-blame-ignore-revs
+#! git rev-parse HEAD~2 >> .git-blame-ignore-revs
+cat .git-blame-ignore-revs
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+git blame -L 3,6 lib/convert.sh
+git bisect start
+git bisect bad
+git bisect good v1.0
+bash ../check-temps.sh; echo "exit code $?"
+git bisect bad
+bash ../check-temps.sh; echo "exit code $?"
+git bisect good
+git bisect reset
+git bisect start HEAD v1.0
+git bisect run ../check-temps.sh
+git bisect reset

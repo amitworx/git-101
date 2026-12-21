@@ -1,0 +1,17 @@
+# Chapter 16: reviewing a pull request locally.
+cd todo-cli
+git branch
+cat .github/CODEOWNERS
+git log --oneline main..add-due-dates-v1
+git diff --stat main..add-due-dates-v1
+git diff --stat main...add-due-dates-v1
+git merge-base main add-due-dates-v1
+git diff main...add-due-dates-v1
+git log --oneline --graph --all
+git range-diff main add-due-dates-v1 add-due-dates
+git range-diff --creation-factor=90 main add-due-dates-v1 add-due-dates
+git diff add-due-dates-v1 add-due-dates -- todo.py
+git merge --squash add-due-dates
+# date 2026-11-22 12:00:00 +0000
+git commit -m "Show optional due dates on tasks (#12)"
+git log --oneline -3

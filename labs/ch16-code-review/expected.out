@@ -1,0 +1,119 @@
+$ cd todo-cli
+
+$ git branch
+  add-due-dates
+  add-due-dates-v1
+* main
+
+$ cat .github/CODEOWNERS
+# Each line: a file pattern, then the people or teams who must review it.
+*               @alex-kim
+/docs/          @sam-patel
+*.py            @alex-kim @chen-wei
+
+$ git log --oneline main..add-due-dates-v1
+7a9e0cd (add-due-dates-v1) Show due dates
+1519b97 Store an optional due date with each task
+
+$ git diff --stat main..add-due-dates-v1
+ README.md | 2 --
+ todo.py   | 5 +++--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+$ git diff --stat main...add-due-dates-v1
+ todo.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+$ git merge-base main add-due-dates-v1
+2dbb17a735d06a7c7f4aef79429d17dd3d54f94f
+
+$ git diff main...add-due-dates-v1
+diff --git a/todo.py b/todo.py
+index 6e5abe2..da1ee92 100644
+--- a/todo.py
++++ b/todo.py
+@@ -3,10 +3,11 @@ import sys
+ TASKS = []
+ 
+ 
+-def add(title):
+-    TASKS.append({"title": title})
++def add(title, due=None):
++    TASKS.append({"title": title, "due": due})
+ 
+ 
+ def show():
+     for number, task in enumerate(TASKS, start=1):
+         print(f"{number}. {task['title']}")
++        print("due:", task['due'])
+
+$ git log --oneline --graph --all
+* b2e9bd7 (add-due-dates) Show due dates after the task title
+* a20a2fd Store an optional due date with each task
+* 2eeca17 (HEAD -> main) Explain how to run the tool
+| * 7a9e0cd (add-due-dates-v1) Show due dates
+| * 1519b97 Store an optional due date with each task
+|/  
+* 2dbb17a Add CODEOWNERS
+* 76ca6af Add task list with add and show
+
+$ git range-diff main add-due-dates-v1 add-due-dates
+1:  1519b97 = 1:  a20a2fd Store an optional due date with each task
+2:  7a9e0cd < -:  ------- Show due dates
+-:  ------- > 2:  b2e9bd7 Show due dates after the task title
+
+$ git range-diff --creation-factor=90 main add-due-dates-v1 add-due-dates
+1:  1519b97 = 1:  a20a2fd Store an optional due date with each task
+2:  7a9e0cd ! 2:  b2e9bd7 Show due dates
+    @@ Metadata
+     Author: Sam Patel <sam@example.com>
+     
+      ## Commit message ##
+    -    Show due dates
+    +    Show due dates after the task title
+     
+      ## todo.py ##
+     @@ todo.py: def add(title, due=None):
+    + 
+      def show():
+          for number, task in enumerate(TASKS, start=1):
+    -         print(f"{number}. {task['title']}")
+    -+        print("due:", task['due'])
+    +-        print(f"{number}. {task['title']}")
+    ++        line = f"{number}. {task['title']}"
+    ++        if task["due"]:
+    ++            line += f" (due {task['due']})"
+    ++        print(line)
+
+$ git diff add-due-dates-v1 add-due-dates -- todo.py
+diff --git a/todo.py b/todo.py
+index da1ee92..425d398 100644
+--- a/todo.py
++++ b/todo.py
+@@ -9,5 +9,7 @@ def add(title, due=None):
+ 
+ def show():
+     for number, task in enumerate(TASKS, start=1):
+-        print(f"{number}. {task['title']}")
+-        print("due:", task['due'])
++        line = f"{number}. {task['title']}"
++        if task["due"]:
++            line += f" (due {task['due']})"
++        print(line)
+
+$ git merge --squash add-due-dates
+Updating 2eeca17..b2e9bd7
+Fast-forward
+Squash commit -- not updating HEAD
+ todo.py | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+$ git commit -m "Show optional due dates on tasks (#12)"
+[main b13a5ed] Show optional due dates on tasks (#12)
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+$ git log --oneline -3
+b13a5ed (HEAD -> main) Show optional due dates on tasks (#12)
+2eeca17 Explain how to run the tool
+2dbb17a Add CODEOWNERS
+

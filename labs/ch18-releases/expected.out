@@ -1,0 +1,111 @@
+$ cd metro-map
+
+$ git log --oneline
+76c6e9b (HEAD -> main) feat: add Stadium station
+cfa5962 fix: correct the name of Harbourside station
+e6241cd feat: run the last train an hour later
+859aa6a feat: add service times
+a890256 feat: add Airport station
+5a519ec docs: add README
+0b3bc1c feat: add Harbour station
+b6e617a feat: list the first station
+
+$ git tag v0.9.0 HEAD~5
+
+$ git tag -a v1.0.0 HEAD~3 -m "Release 1.0.0: first public timetable"
+
+$ git tag -a v1.1.0 HEAD~1 -m "Release 1.1.0: later trains"
+
+$ git tag
+v0.9.0
+v1.0.0
+v1.1.0
+
+$ git log --oneline --decorate -4
+76c6e9b (HEAD -> main) feat: add Stadium station
+cfa5962 (tag: v1.1.0) fix: correct the name of Harbourside station
+e6241cd feat: run the last train an hour later
+859aa6a (tag: v1.0.0) feat: add service times
+
+$ git cat-file -t v0.9.0
+commit
+
+$ git cat-file -t v1.0.0
+tag
+
+$ git show --no-patch v1.0.0
+tag v1.0.0
+Tagger: Alex Kim <alex@example.com>
+Date:   Sat Sep 12 17:00:00 2026 +0000
+
+Release 1.0.0: first public timetable
+
+commit 859aa6a0aa32f72aa77451450945a343afddf70d (tag: v1.0.0)
+Author: Sam Patel <sam@example.com>
+Date:   Sat Sep 12 09:00:00 2026 +0000
+
+    feat: add service times
+
+$ git describe
+v1.1.0-1-g76c6e9b
+
+$ git describe --abbrev=0
+v1.1.0
+
+$ git describe v1.0.0
+v1.0.0
+
+$ git tag --contains HEAD~4
+v1.0.0
+v1.1.0
+
+$ git log --oneline v1.0.0..v1.1.0
+cfa5962 (tag: v1.1.0) fix: correct the name of Harbourside station
+e6241cd feat: run the last train an hour later
+
+$ git shortlog v1.0.0..v1.1.0
+Alex Kim (1):
+      feat: run the last train an hour later
+
+Chen Wei (1):
+      fix: correct the name of Harbourside station
+
+
+$ git push -u origin main
+To ~/git-101/playground/metro-map.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+
+$ git ls-remote --tags origin
+
+$ git push origin v1.0.0
+To ~/git-101/playground/metro-map.git
+ * [new tag]         v1.0.0 -> v1.0.0
+
+$ git push --follow-tags
+To ~/git-101/playground/metro-map.git
+ * [new tag]         v1.1.0 -> v1.1.0
+
+$ git ls-remote --tags origin
+d269e1bb9e6ea15ea830a33a06fdbf169a1d6a5d	refs/tags/v1.0.0
+859aa6a0aa32f72aa77451450945a343afddf70d	refs/tags/v1.0.0^{}
+2cd76a11bc6763cb2f8483514a614c192e1c1479	refs/tags/v1.1.0
+cfa59626b00347272146d26eb6c5841ee269c086	refs/tags/v1.1.0^{}
+
+$ git tag v2.0 HEAD~4
+
+$ git tag -d v2.0
+Deleted tag 'v2.0' (was a890256)
+
+$ git tag -l "v1.*"
+v1.0.0
+v1.1.0
+
+$ git archive --format=tar.gz --prefix=metro-map-1.1.0/ -o ../metro-map-1.1.0.tar.gz v1.1.0
+
+$ tar -tzf ../metro-map-1.1.0.tar.gz
+metro-map-1.1.0/
+metro-map-1.1.0/README.md
+metro-map-1.1.0/stations.txt
+metro-map-1.1.0/times.txt
+

@@ -1,0 +1,29 @@
+# Chapter 18: tags and releases.
+cd metro-map
+git log --oneline
+git tag v0.9.0 HEAD~5
+# date 2026-09-12 17:00:00 +0000
+git tag -a v1.0.0 HEAD~3 -m "Release 1.0.0: first public timetable"
+# date 2026-09-25 17:00:00 +0000
+git tag -a v1.1.0 HEAD~1 -m "Release 1.1.0: later trains"
+git tag
+git log --oneline --decorate -4
+git cat-file -t v0.9.0
+git cat-file -t v1.0.0
+git show --no-patch v1.0.0
+git describe
+git describe --abbrev=0
+git describe v1.0.0
+git tag --contains HEAD~4
+git log --oneline v1.0.0..v1.1.0
+git shortlog v1.0.0..v1.1.0
+git push -u origin main
+git ls-remote --tags origin
+git push origin v1.0.0
+git push --follow-tags
+git ls-remote --tags origin
+git tag v2.0 HEAD~4
+git tag -d v2.0
+git tag -l "v1.*"
+git archive --format=tar.gz --prefix=metro-map-1.1.0/ -o ../metro-map-1.1.0.tar.gz v1.1.0
+tar -tzf ../metro-map-1.1.0.tar.gz
