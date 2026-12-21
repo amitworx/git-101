@@ -1,0 +1,74 @@
+$ cd toolbox
+
+$ git log --oneline
+a1e3471 (HEAD -> main) Add help to the cli
+1af971a Remove demo video
+ff65e00 Describe the toolbox
+ac5068a Turn on tracing
+75e2dae Add demo video
+b0ae23c Add a version message to the cli
+f01e619 Start teh toolbox
+
+$ git history drop --dry-run ac5068a
+update refs/heads/main 5ff93848bd292f972be81311e97fca40d489838a a1e34719488ff0be2aa6ae633c2b4db82d8a8469
+
+$ git history drop ac5068a
+
+$ GIT_EDITOR="perl -pi -e 's/teh/the/'" git history reword f01e619
+
+$ git log --oneline
+3de1f40 (HEAD -> main) Add help to the cli
+693de03 Remove demo video
+3d9a4e2 Describe the toolbox
+06e18d8 Add demo video
+82f70b4 Add a version message to the cli
+5620846 Start the toolbox
+
+$ git shortlog -se --all
+     3	Alex Kim <alex.kim@oldmail.example>
+     1	Alex Kim <alex@example.com>
+     2	Sam Patel <sam@example.com>
+
+$ git rev-list --objects --all | git cat-file --batch-check="%(objectsize) %(objecttype) %(rest)" | grep blob | sort -n | tail -3
+36 blob cli/main.sh
+44 blob web/index.html
+340000 blob web/demo.mp4
+
+$ cd ..
+
+$ git clone --no-local toolbox toolbox-clean
+Cloning into 'toolbox-clean'...
+
+$ cd toolbox-clean
+
+$ cat ../mailmap
+Alex Kim <alex@example.com> <alex.kim@oldmail.example>
+
+$ git shortlog -se --all
+     3	Alex Kim <alex@example.com>
+     1	Sam Patel <sam@example.com>
+
+$ git log --oneline --stat -- web/demo.mp4
+
+$ git log --oneline
+90c5cfb (HEAD -> main) Add help to the cli
+4019057 Describe the toolbox
+7a5f372 Add a version message to the cli
+0851dc3 Start the toolbox
+
+$ cd ..
+
+$ git clone --no-local toolbox-clean toolbox-cli
+Cloning into 'toolbox-cli'...
+
+$ cd toolbox-cli
+
+$ ls
+help.sh
+main.sh
+
+$ git log --oneline
+32702fe (HEAD -> main) Add help to the cli
+01c91cf Add a version message to the cli
+ec777c0 Start the toolbox
+

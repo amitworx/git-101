@@ -5,7 +5,7 @@ Practice repositories, sample hooks, configs and exercise solutions for the book
 
 ## Quick start
 
-You need Git 2.40 or newer and a Bash shell. On Windows, use **Git Bash**, which comes with Git for Windows.
+You need a Bash shell and Git 2.40 or newer; the transcripts were made with Git 2.56. A few labs need newer Git: chapter 23 uses `git refs migrate` (Git 2.46), chapter 19 uses hooks in configuration (Git 2.54), and chapter 25 uses `git history` (Git 2.56) and the separate `git filter-repo` tool (`pip install git-filter-repo`). On Windows, use **Git Bash**, which comes with Git for Windows.
 
 ```
 git clone https://github.com/amitworx/git-101

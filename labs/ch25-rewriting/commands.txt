@@ -1,0 +1,24 @@
+# Chapter 25: rewriting history at scale.
+cd toolbox
+git log --oneline
+git history drop --dry-run ac5068a
+git history drop ac5068a
+GIT_EDITOR="perl -pi -e 's/teh/the/'" git history reword f01e619
+git log --oneline
+git shortlog -se --all
+git rev-list --objects --all | git cat-file --batch-check="%(objectsize) %(objecttype) %(rest)" | grep blob | sort -n | tail -3
+cd ..
+git clone --no-local toolbox toolbox-clean
+cd toolbox-clean
+#! printf 'Alex Kim <alex@example.com> <alex.kim@oldmail.example>\n' > ../mailmap
+cat ../mailmap
+#! git filter-repo --mailmap ../mailmap --strip-blobs-bigger-than 100K
+git shortlog -se --all
+git log --oneline --stat -- web/demo.mp4
+git log --oneline
+cd ..
+git clone --no-local toolbox-clean toolbox-cli
+cd toolbox-cli
+#! git filter-repo --subdirectory-filter cli
+ls
+git log --oneline

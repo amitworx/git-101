@@ -14,6 +14,9 @@ jobs:
       - name: Git version
         run: git --version
         shell: bash
+      - name: Install git filter-repo (Chapter 25)
+        run: python3 -m pip install git-filter-repo || python -m pip install git-filter-repo
+        shell: bash
       - name: Run every lab
         run: bash tests/run-all.sh
         shell: bash
