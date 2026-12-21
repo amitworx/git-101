@@ -1,0 +1,69 @@
+$ cd trunk-based
+
+$ git log --oneline --graph --all
+* 3be5b7d (HEAD -> main, tag: v1.5.0) Turn on remember-me flag for everyone
+*   38d293c Merge pull request #41 from fix-typo
+|\  
+| * 7b39338 Fix typo on login page
+|/  
+* 22a8ad1 (tag: v1.4.0) Enforce password rules
+* ce9f0e8 Add remember-me, hidden behind a feature flag
+* 852b16f Add login page
+
+$ cd ../github-flow
+
+$ git log --oneline --graph --all
+*   c5e2462 (HEAD -> main) Merge pull request #44 from fix-footer
+|\  
+| * d3c46f3 Test: Fix footer links
+| * 67b7e57 Fix footer links
+|/  
+*   3f0c06a Merge pull request #43 from dark-mode
+|\  
+| * 5a0d441 Test: Add dark mode
+| * 5b5ad34 Add dark mode
+|/  
+*   ea20ce3 Merge pull request #42 from search
+|\  
+| * 3e10eed Test: Add search box
+| * b24910e Add search box
+|/  
+* d505e53 Initial version
+
+$ git log --oneline --first-parent
+c5e2462 (HEAD -> main) Merge pull request #44 from fix-footer
+3f0c06a Merge pull request #43 from dark-mode
+ea20ce3 Merge pull request #42 from search
+d505e53 Initial version
+
+$ cd ../git-flow
+
+$ git branch
+* develop
+  main
+
+$ git log --oneline --graph --all
+*   b540c49 (HEAD -> develop) Merge branch 'hotfix/1.1.1' into develop
+|\  
+* \   71faf66 Merge branch 'release/1.1' into develop
+|\ \  
+| | | *   6c28829 (tag: v1.1.1, main) Merge branch 'hotfix/1.1.1'
+| | | |\  
+| | | |/  
+| | |/|   
+| | * | dcda1ea Fix crash on empty report
+| | |/  
+| | *   55564b7 (tag: v1.1) Merge branch 'release/1.1'
+| | |\  
+| | |/  
+| |/|   
+| * | 3919b29 Bump version to 1.1
+|/ /  
+* |   d7ed3d6 Merge branch 'feature/reports' into develop
+|\ \  
+| |/  
+|/|   
+| * 78c00ef Add reports
+|/  
+* 7ae0fc3 (tag: v1.0) Version 1.0
+

@@ -1,0 +1,81 @@
+# Chapter 12: remotes.
+# 12.2 Clone
+git clone shop-site.git alex
+cd alex
+git remote -v
+git branch -a
+git log --oneline --graph --all
+git status
+# 12.4 Push
+#! perl -pi -e 's/Open 8 am to 8 pm\./Open 8 am to 9 pm./' index.html
+# date 2026-11-11 09:00:00 +0000
+git commit -a -m "Open an hour later"
+git status
+git log --oneline --all -3
+git push
+git status
+git log --oneline --all -3
+# 12.5 A teammate
+cd ..
+git clone shop-site.git sam
+cd sam
+git config user.name "Sam Patel"
+git config user.email "sam@example.com"
+#! printf -- '- Eggs: 2.50\n' >> prices.md
+# date 2026-11-11 10:00:00 +0000
+git commit -a -m "Add eggs to price list"
+git push
+# 12.6 Fetch, then pull
+cd ../alex
+#! printf -- '- Tea: 3.00\n' >> prices.md
+# date 2026-11-11 10:30:00 +0000
+git commit -a -m "Add tea to price list"
+git push
+git fetch
+git status
+git log --oneline --graph --all
+git diff --stat main origin/main
+git pull
+git config pull.rebase true
+# date 2026-11-11 10:35:00 +0000
+git pull
+cat prices.md
+#! perl -0pi -e 's/<<<<<<< [^\n]*\n(.*?)=======\n(.*?)>>>>>>> [^\n]*\n/$1$2/s' prices.md
+cat prices.md
+git add prices.md
+git rebase --continue
+git log --oneline --graph --all
+git push
+# 12.7 Branches on the remote
+git switch -c delivery
+#! printf '<p>Free delivery over 20.</p>\n' >> index.html
+# date 2026-11-12 09:00:00 +0000
+git commit -a -m "Announce free delivery"
+git push
+git push -u origin delivery
+git branch -vv
+cd ../sam
+git fetch
+git branch -a
+git switch delivery
+git log --oneline -2
+cd ../alex
+# 12.9 Force pushing safely
+# date 2026-11-12 09:05:00 +0000
+git commit --amend -m "Announce free delivery over 20 pounds"
+git push
+git push --force-with-lease
+# 12.10 Deleting a remote branch
+git switch main
+git push origin --delete delivery
+git branch -a
+cd ../sam
+git fetch --prune
+git branch -a
+# 12.11 Managing remotes
+cd ../alex
+git remote add backup ../shop-site.git
+git remote -v
+git remote rename backup mirror
+git remote remove mirror
+git remote show origin

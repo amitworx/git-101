@@ -1,0 +1,301 @@
+$ git clone shop-site.git alex
+Cloning into 'alex'...
+done.
+
+$ cd alex
+
+$ git remote -v
+origin	~/git-101/playground/shop-site.git (fetch)
+origin	~/git-101/playground/shop-site.git (push)
+
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+$ git log --oneline --graph --all
+* 1a07587 (HEAD -> main, origin/main, origin/HEAD) Add price list
+* 3f21b91 Add shop home page
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git commit -a -m "Open an hour later"
+[main 58b0a08] Open an hour later
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+
+$ git log --oneline --all -3
+58b0a08 (HEAD -> main) Open an hour later
+1a07587 (origin/main, origin/HEAD) Add price list
+3f21b91 Add shop home page
+
+$ git push
+To ~/git-101/playground/shop-site.git
+   1a07587..58b0a08  main -> main
+
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+$ git log --oneline --all -3
+58b0a08 (HEAD -> main, origin/main, origin/HEAD) Open an hour later
+1a07587 Add price list
+3f21b91 Add shop home page
+
+$ cd ..
+
+$ git clone shop-site.git sam
+Cloning into 'sam'...
+done.
+
+$ cd sam
+
+$ git config user.name "Sam Patel"
+
+$ git config user.email "sam@example.com"
+
+$ git commit -a -m "Add eggs to price list"
+[main 2158d6f] Add eggs to price list
+ 1 file changed, 1 insertion(+)
+
+$ git push
+To ~/git-101/playground/shop-site.git
+   58b0a08..2158d6f  main -> main
+
+$ cd ../alex
+
+$ git commit -a -m "Add tea to price list"
+[main 362b8c2] Add tea to price list
+ 1 file changed, 1 insertion(+)
+
+$ git push
+To ~/git-101/playground/shop-site.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '~/git-101/playground/shop-site.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+$ git fetch
+From ~/git-101/playground/shop-site
+   58b0a08..2158d6f  main       -> origin/main
+
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+
+$ git log --oneline --graph --all
+* 362b8c2 (HEAD -> main) Add tea to price list
+| * 2158d6f (origin/main, origin/HEAD) Add eggs to price list
+|/  
+* 58b0a08 Open an hour later
+* 1a07587 Add price list
+* 3f21b91 Add shop home page
+
+$ git diff --stat main origin/main
+ prices.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git pull
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+
+$ git config pull.rebase true
+
+$ git pull
+Auto-merging prices.md
+CONFLICT (content): Merge conflict in prices.md
+error: could not apply 362b8c2... Add tea to price list
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 362b8c2... # Add tea to price list
+
+$ cat prices.md
+# Prices
+
+- Bread: 1.20
+- Milk: 0.90
+<<<<<<< HEAD
+- Eggs: 2.50
+=======
+- Tea: 3.00
+>>>>>>> 362b8c2 (Add tea to price list)
+
+$ cat prices.md
+# Prices
+
+- Bread: 1.20
+- Milk: 0.90
+- Eggs: 2.50
+- Tea: 3.00
+
+$ git add prices.md
+
+$ git rebase --continue
+[detached HEAD de89235] Add tea to price list
+ 1 file changed, 1 insertion(+)
+Successfully rebased and updated refs/heads/main.
+
+$ git log --oneline --graph --all
+* de89235 (HEAD -> main) Add tea to price list
+* 2158d6f (origin/main, origin/HEAD) Add eggs to price list
+* 58b0a08 Open an hour later
+* 1a07587 Add price list
+* 3f21b91 Add shop home page
+
+$ git push
+To ~/git-101/playground/shop-site.git
+   2158d6f..de89235  main -> main
+
+$ git switch -c delivery
+Switched to a new branch 'delivery'
+
+$ git commit -a -m "Announce free delivery"
+[delivery 8a20a74] Announce free delivery
+ 1 file changed, 1 insertion(+)
+
+$ git push
+fatal: The current branch delivery has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin delivery
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+
+$ git push -u origin delivery
+To ~/git-101/playground/shop-site.git
+ * [new branch]      delivery -> delivery
+branch 'delivery' set up to track 'origin/delivery'.
+
+$ git branch -vv
+* delivery 8a20a74 [origin/delivery] Announce free delivery
+  main     de89235 [origin/main] Add tea to price list
+
+$ cd ../sam
+
+$ git fetch
+From ~/git-101/playground/shop-site
+   2158d6f..de89235  main       -> origin/main
+ * [new branch]      delivery   -> origin/delivery
+
+$ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/delivery
+  remotes/origin/main
+
+$ git switch delivery
+Switched to a new branch 'delivery'
+branch 'delivery' set up to track 'origin/delivery'.
+
+$ git log --oneline -2
+8a20a74 (HEAD -> delivery, origin/delivery) Announce free delivery
+de89235 (origin/main, origin/HEAD) Add tea to price list
+
+$ cd ../alex
+
+$ git commit --amend -m "Announce free delivery over 20 pounds"
+[delivery 296595e] Announce free delivery over 20 pounds
+ Date: Thu Nov 12 09:00:00 2026 +0000
+ 1 file changed, 1 insertion(+)
+
+$ git push
+To ~/git-101/playground/shop-site.git
+ ! [rejected]        delivery -> delivery (non-fast-forward)
+error: failed to push some refs to '~/git-101/playground/shop-site.git'
+hint: Updates were rejected because the tip of your current branch is behind
+hint: its remote counterpart. If you want to integrate the remote changes,
+hint: use 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+
+$ git push --force-with-lease
+To ~/git-101/playground/shop-site.git
+ + 8a20a74...296595e delivery -> delivery (forced update)
+
+$ git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+$ git push origin --delete delivery
+To ~/git-101/playground/shop-site.git
+ - [deleted]         delivery
+
+$ git branch -a
+  delivery
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+$ cd ../sam
+
+$ git fetch --prune
+From ~/git-101/playground/shop-site
+ - [deleted]         (none)     -> origin/delivery
+
+$ git branch -a
+* delivery
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+
+$ cd ../alex
+
+$ git remote add backup ../shop-site.git
+
+$ git remote -v
+backup	../shop-site.git (fetch)
+backup	../shop-site.git (push)
+origin	~/git-101/playground/shop-site.git (fetch)
+origin	~/git-101/playground/shop-site.git (push)
+
+$ git remote rename backup mirror
+
+$ git remote remove mirror
+
+$ git remote show origin
+* remote origin
+  Fetch URL: ~/git-101/playground/shop-site.git
+  Push  URL: ~/git-101/playground/shop-site.git
+  HEAD branch: main
+  Remote branch:
+    main tracked
+  Local branches configured for 'git pull':
+    delivery merges with remote delivery
+    main     merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (up to date)
+

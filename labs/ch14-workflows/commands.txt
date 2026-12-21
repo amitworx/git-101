@@ -1,0 +1,9 @@
+# Chapter 14: the shape of three workflows.
+cd trunk-based
+git log --oneline --graph --all
+cd ../github-flow
+git log --oneline --graph --all
+git log --oneline --first-parent
+cd ../git-flow
+git branch
+git log --oneline --graph --all

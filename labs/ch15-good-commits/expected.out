@@ -1,0 +1,111 @@
+$ cd invoice-tool
+
+$ git log --oneline
+7647e53 (HEAD -> main) fix
+75770e7 asdf
+9f7a98a more
+774fc0a stuff
+e6ef6b7 Initial commit
+
+$ git show --stat HEAD~3
+commit 774fc0a906a2fb47c3b550a25669a338b04b89e6
+Author: Alex Kim <alex@example.com>
+Date:   Mon Nov 16 10:00:00 2026 +0000
+
+    stuff
+
+ README.md  |  2 +-
+ invoice.py | 10 +++++++---
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+$ git reset --soft HEAD~4
+
+$ git status --short
+A  .gitignore
+M  README.md
+M  invoice.py
+A  tests/test_vat.py
+
+$ git restore --staged .
+
+$ git status --short
+ M README.md
+ M invoice.py
+?? .gitignore
+?? tests/
+
+$ git add .gitignore
+
+$ git commit -m "chore: ignore Python cache files"
+[main 5174f12] chore: ignore Python cache files
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .gitignore
+
+$ git add invoice.py tests/
+
+$ git commit -m "feat: add optional VAT to invoice totals" -m "Pass vat=True to add VAT at 20%, rounded to pennies."
+[main 71d7462] feat: add optional VAT to invoice totals
+ 2 files changed, 12 insertions(+), 3 deletions(-)
+ create mode 100644 tests/test_vat.py
+
+$ git add README.md
+
+$ git commit -m "docs: explain the vat option in README" -m "Also fix the spelling of invoice." --trailer "Co-authored-by: Sam Patel <sam@example.com>"
+[main 4c7aa44] docs: explain the vat option in README
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+$ git log --oneline
+4c7aa44 (HEAD -> main) docs: explain the vat option in README
+71d7462 feat: add optional VAT to invoice totals
+5174f12 chore: ignore Python cache files
+e6ef6b7 Initial commit
+
+$ git log -2
+commit 4c7aa44ff6a659fad91afa04f5d52b9887bfeb07 (HEAD -> main)
+Author: Alex Kim <alex@example.com>
+Date:   Tue Nov 17 09:10:00 2026 +0000
+
+    docs: explain the vat option in README
+    
+    Also fix the spelling of invoice.
+    
+    Co-authored-by: Sam Patel <sam@example.com>
+
+commit 71d74629b21cd3a40b4995cbd541f2ab8148d8da
+Author: Alex Kim <alex@example.com>
+Date:   Tue Nov 17 09:05:00 2026 +0000
+
+    feat: add optional VAT to invoice totals
+    
+    Pass vat=True to add VAT at 20%, rounded to pennies.
+
+$ git commit --amend --no-edit -s
+[main 7e13099] docs: explain the vat option in README
+ Date: Tue Nov 17 09:10:00 2026 +0000
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+$ git log -1 --format=%B
+docs: explain the vat option in README
+
+Also fix the spelling of invoice.
+
+Co-authored-by: Sam Patel <sam@example.com>
+Signed-off-by: Alex Kim <alex@example.com>
+
+
+$ git log -1 --format="%(trailers:key=Co-authored-by,valueonly)"
+Sam Patel <sam@example.com>
+
+
+$ git log --oneline --grep="^feat"
+71d7462 feat: add optional VAT to invoice totals
+
+$ cat ~/.gitmessage
+# <type>: <what this commit does, in 50 characters or fewer>
+
+# Why is this change needed? What does it change?
+
+# Refs #
+
+$ git config --global commit.template ~/.gitmessage
+

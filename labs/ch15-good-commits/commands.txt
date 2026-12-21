@@ -1,0 +1,26 @@
+# Chapter 15: crafting good commits.
+cd invoice-tool
+git log --oneline
+git show --stat HEAD~3
+git reset --soft HEAD~4
+git status --short
+git restore --staged .
+git status --short
+git add .gitignore
+# date 2026-11-17 09:00:00 +0000
+git commit -m "chore: ignore Python cache files"
+git add invoice.py tests/
+# date 2026-11-17 09:05:00 +0000
+git commit -m "feat: add optional VAT to invoice totals" -m "Pass vat=True to add VAT at 20%, rounded to pennies."
+git add README.md
+# date 2026-11-17 09:10:00 +0000
+git commit -m "docs: explain the vat option in README" -m "Also fix the spelling of invoice." --trailer "Co-authored-by: Sam Patel <sam@example.com>"
+git log --oneline
+git log -2
+git commit --amend --no-edit -s
+git log -1 --format=%B
+git log -1 --format="%(trailers:key=Co-authored-by,valueonly)"
+git log --oneline --grep="^feat"
+#! printf '# <type>: <what this commit does, in 50 characters or fewer>\n\n# Why is this change needed? What does it change?\n\n# Refs #\n' > ~/.gitmessage
+cat ~/.gitmessage
+git config --global commit.template ~/.gitmessage
