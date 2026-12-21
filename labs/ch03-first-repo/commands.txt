@@ -1,0 +1,37 @@
+# Chapter 3: build a history from nothing.
+cd kitchen-notes
+ls
+git status
+git init
+ls -A
+git status
+git add README.md
+git status
+git add .
+git status
+# date 2026-04-01 10:00:00 +0100
+git commit -m "Start Kitchen Notes with home page and pancakes"
+git log
+git status
+#! printf '\nEverything here has been cooked at least three times.\n' >> README.md
+#! perl -pi -e 's#^    <li>1 tbsp sugar</li>#    <li>1 tbsp sugar</li>\n    <li>A pinch of salt</li>#' pancakes.html
+git status
+git diff
+git add README.md
+git status
+git diff
+git diff --staged
+# date 2026-04-01 10:20:00 +0100
+git commit -m "Explain that every recipe is tested"
+git status --short
+git add pancakes.html
+# date 2026-04-01 10:25:00 +0100
+git commit -m "Add salt to pancakes"
+#! printf 'Serve with lemon and sugar.\n' > tip.txt
+#! sed -i.bak 's#Ready in 20 minutes.#Ready in 25 minutes.#' pancakes.html && rm pancakes.html.bak
+git status --short
+# date 2026-04-02 08:40:00 +0100
+git commit -a -m "Allow more time for pancakes"
+git status --short
+git log --oneline
+git show HEAD~1

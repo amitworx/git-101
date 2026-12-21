@@ -1,0 +1,57 @@
+$ git config --global user.name "Alex Kim"
+
+$ git config --global user.email "alex@example.com"
+
+$ git config --global init.defaultBranch main
+
+$ git config --global core.editor "code --wait"
+
+$ git config --global core.autocrlf input
+
+$ git config --global --list
+user.name=Alex Kim
+user.email=alex@example.com
+init.defaultbranch=main
+core.editor=code --wait
+core.autocrlf=input
+
+$ git config user.name
+Alex Kim
+
+$ cat ~/.gitconfig
+[user]
+	name = Alex Kim
+	email = alex@example.com
+[init]
+	defaultBranch = main
+[core]
+	editor = code --wait
+	autocrlf = input
+
+$ git init config-demo
+Initialized empty Git repository in ~/git-101/playground/config-demo/.git/
+
+$ cd config-demo
+
+$ git config user.email "alex@work.example.com"
+
+$ git config user.email
+alex@work.example.com
+
+$ git config --list --show-scope | grep user
+global	user.name=Alex Kim
+global	user.email=alex@example.com
+local	user.email=alex@work.example.com
+
+$ git config --show-origin user.email
+file:.git/config	alex@work.example.com
+
+$ git config --global --unset core.editor
+
+$ git config --global core.editor
+
+$ git config --global core.editor "nano"
+
+$ git config --global --get core.editor
+nano
+

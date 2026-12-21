@@ -5,10 +5,16 @@
 #   tests/run-lab.sh ch01-why-git --update   rewrite the golden file
 #
 # A lab folder holds:
-#   setup.sh       builds the practice repository
-#   commands.txt   commands shown in the chapter, one per line, run inside it
-#                  (a line "# cd <dir>" changes directory, relative to the playground)
+#   setup.sh       builds the practice repository (optional)
+#   commands.txt   the commands shown in the chapter, one per line
 #   expected.out   the transcript printed in the book
+#
+# Lines in commands.txt:
+#   git log            run, and print "$ git log" plus its output
+#   # cd <dir>         change directory, relative to the playground
+#   # date <when>      use this date for commits made by later commands
+#   #! <command>       run silently (stands in for "edit the file in your editor")
+#   # anything else    a comment
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -17,13 +23,19 @@ labdir="$here/labs/$lab"
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
+mkdir -p "$work/home"
+cp "$here/tests/gitconfig" "$work/home/.gitconfig"
+export HOME="$work/home"
 export GIT101_PLAYGROUND="$work/playground"
-export GIT_CONFIG_GLOBAL="$here/tests/gitconfig" GIT_CONFIG_NOSYSTEM=1
-export GIT_PAGER=cat PAGER=cat LC_ALL=C TZ=UTC
-unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_AUTHOR_DATE \
-      GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL GIT_COMMITTER_DATE
+export GIT_CONFIG_GLOBAL="$HOME/.gitconfig" GIT_CONFIG_NOSYSTEM=1
+export GIT_PAGER=cat PAGER=cat LC_ALL=C TZ=UTC GIT_EDITOR=true EDITOR=true
+unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
+export GIT_AUTHOR_DATE="2026-04-01 10:00:00 +0000" GIT_COMMITTER_DATE="2026-04-01 10:00:00 +0000"
+mkdir -p "$GIT101_PLAYGROUND"
 
-bash "$labdir/setup.sh" >/dev/null
+if [ -f "$labdir/setup.sh" ]; then
+  (bash "$labdir/setup.sh" >/dev/null)
+fi
 
 actual="$work/actual.out"
 (
@@ -32,13 +44,22 @@ actual="$work/actual.out"
     case "$line" in
       "") continue ;;
       "# cd "*) cd "$GIT101_PLAYGROUND/${line#\# cd }"; continue ;;
+      "# date "*) export GIT_AUTHOR_DATE="${line#\# date }" GIT_COMMITTER_DATE="${line#\# date }"; continue ;;
+      "#! "*) eval "${line#\#! }" >/dev/null 2>&1; continue ;;
       "#"*) continue ;;
     esac
     printf '$ %s\n' "$line"
-    eval "$line" 2>&1
+    eval "$line" 2>&1 || true
     printf '\n'
   done < "$labdir/commands.txt"
 ) > "$actual"
+
+# Hide the temporary paths so the transcript is the same on every machine.
+paths=("$work")
+if command -v cygpath >/dev/null 2>&1; then paths+=("$(cygpath -m "$work")"); fi
+for w in "${paths[@]}"; do
+  sed -i.bak -e "s#$w/playground#~/git-101/playground#g" -e "s#$w/home#~#g" "$actual" && rm -f "$actual.bak"
+done
 
 if [ "$mode" = "--update" ]; then
   cp "$actual" "$labdir/expected.out"

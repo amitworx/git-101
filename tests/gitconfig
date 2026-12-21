@@ -1,13 +1,17 @@
-# Config used when the tests run, so captured output matches what a reader
-# sees in an interactive terminal (minus colour).
+# Config used when the tests run. It plays the part of the reader's own
+# global config, as set up in Chapter 2, so captured output matches what a
+# reader sees in a terminal (minus colour).
+[user]
+	name = Alex Kim
+	email = alex@example.com
+[init]
+	defaultBranch = main
+[core]
+	pager = cat
+	autocrlf = false
 [log]
 	decorate = short
 [color]
 	ui = never
-[core]
-	pager = cat
-	autocrlf = false
-[init]
-	defaultBranch = main
 [advice]
 	detachedHead = true

@@ -1,0 +1,32 @@
+# Chapter 4: reading history.
+cd trail-notes
+git log -2
+git log --oneline
+git log --oneline --graph --all
+git log --oneline -3
+git log --oneline --author="Chen"
+git log --oneline --since="2026-05-09" --until="2026-05-12"
+git log --oneline -i --grep="typo"
+git log --oneline -- trails/heath.md
+git log --oneline -- trails/north-ridge.md
+git log --oneline --follow -- trails/north-ridge.md
+git log --stat -1 8c4fb12
+git log -p -1 -- trails/heath.md
+git log --format="%h %ad %an: %s" --date=short -4
+git log --oneline --first-parent
+git show --stat HEAD
+git show --oneline --stat 00c44ea
+git rev-parse --short HEAD~2
+git rev-parse --short HEAD^
+git log --oneline -1 00c44ea^2
+git log --oneline main..winter-routes
+git log --oneline winter-routes..main
+git branch --all
+git tag
+git show v1.0 --stat
+git diff v1.0 v1.1 --stat
+git diff --name-status v1.0 v1.1
+git diff HEAD~1 -- trails/riverside.md
+git diff --word-diff HEAD~1 -- trails/riverside.md
+git show v1.0:trails/ridge.md
+git blame trails/riverside.md

@@ -1,0 +1,21 @@
+# Chapter 2: commands from sections 2.4 to 2.8.
+# Start from an empty global config, as a new user would.
+#! rm -f ~/.gitconfig
+git config --global user.name "Alex Kim"
+git config --global user.email "alex@example.com"
+git config --global init.defaultBranch main
+git config --global core.editor "code --wait"
+git config --global core.autocrlf input
+git config --global --list
+git config user.name
+cat ~/.gitconfig
+git init config-demo
+cd config-demo
+git config user.email "alex@work.example.com"
+git config user.email
+git config --list --show-scope | grep user
+git config --show-origin user.email
+git config --global --unset core.editor
+git config --global core.editor
+git config --global core.editor "nano"
+git config --global --get core.editor

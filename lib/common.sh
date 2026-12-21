@@ -45,3 +45,28 @@ commit_at() {
 done_msg() {
   echo "Ready: $(pwd)"
 }
+
+# merge_at "2026-05-01 10:00 +0000" BRANCH "message": merge BRANCH into the
+# current branch with a merge commit at that time.
+merge_at() {
+  export GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1"
+  git "${GIT101_SAFE[@]}" merge --quiet --no-ff -m "$3" "$2"
+}
+
+# tag_at "2026-05-01 10:00 +0000" NAME "message": annotated tag at that time.
+tag_at() {
+  export GIT_AUTHOR_DATE="$1" GIT_COMMITTER_DATE="$1"
+  git "${GIT101_SAFE[@]}" tag -a "$2" -m "$3"
+}
+
+# write FILE: write stdin to FILE, creating folders as needed.
+write() {
+  mkdir -p "$(dirname "$1")"
+  cat > "$1"
+}
+
+# clear_identity: forget the fixed author and dates.
+clear_identity() {
+  unset GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL GIT_AUTHOR_DATE \
+        GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL GIT_COMMITTER_DATE
+}

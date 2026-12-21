@@ -1,0 +1,243 @@
+$ cd trail-notes
+
+$ git log -2
+commit f4cf76bcdc954a8909385b300de9617b5a92d84a (HEAD -> main)
+Author: Asha Rao <asha@example.com>
+Date:   Thu May 14 07:50:00 2026 +0530
+
+    Clarify where to cross on riverside loop
+
+commit 20d7a723aae6e049f37e1516a32f31a61a648149 (tag: v1.1)
+Author: Asha Rao <asha@example.com>
+Date:   Mon May 11 09:30:00 2026 +0530
+
+    Say how routes are checked
+
+$ git log --oneline
+f4cf76b (HEAD -> main) Clarify where to cross on riverside loop
+20d7a72 (tag: v1.1) Say how routes are checked
+0790705 Add dog advice to heath circuit
+8c4fb12 Rename ridge walk to north ridge walk
+00c44ea Merge branch 'add-maps'
+c266e25 Add heath circuit
+c582e7d Link maps page from home page
+209a0d5 Add maps page
+9b91a0a (tag: v1.0) Fix typo in ridge walk time
+c3e057d Add contributing guide
+ee2c164 Warn about flooding on riverside loop
+5f3a317 Add ridge walk
+5d1c295 Add home page and riverside loop
+
+$ git log --oneline --graph --all
+* f4cf76b (HEAD -> main) Clarify where to cross on riverside loop
+| * 43636dc (winter-routes) List winter safety for two walks
+| * 06a57be Start winter routes page
+|/  
+* 20d7a72 (tag: v1.1) Say how routes are checked
+* 0790705 Add dog advice to heath circuit
+* 8c4fb12 Rename ridge walk to north ridge walk
+*   00c44ea Merge branch 'add-maps'
+|\  
+| * c582e7d Link maps page from home page
+| * 209a0d5 Add maps page
+* | c266e25 Add heath circuit
+|/  
+* 9b91a0a (tag: v1.0) Fix typo in ridge walk time
+* c3e057d Add contributing guide
+* ee2c164 Warn about flooding on riverside loop
+* 5f3a317 Add ridge walk
+* 5d1c295 Add home page and riverside loop
+
+$ git log --oneline -3
+f4cf76b (HEAD -> main) Clarify where to cross on riverside loop
+20d7a72 (tag: v1.1) Say how routes are checked
+0790705 Add dog advice to heath circuit
+
+$ git log --oneline --author="Chen"
+0790705 Add dog advice to heath circuit
+c582e7d Link maps page from home page
+209a0d5 Add maps page
+c3e057d Add contributing guide
+
+$ git log --oneline --since="2026-05-09" --until="2026-05-12"
+20d7a72 (tag: v1.1) Say how routes are checked
+0790705 Add dog advice to heath circuit
+8c4fb12 Rename ridge walk to north ridge walk
+
+$ git log --oneline -i --grep="typo"
+9b91a0a (tag: v1.0) Fix typo in ridge walk time
+
+$ git log --oneline -- trails/heath.md
+0790705 Add dog advice to heath circuit
+c266e25 Add heath circuit
+
+$ git log --oneline -- trails/north-ridge.md
+8c4fb12 Rename ridge walk to north ridge walk
+
+$ git log --oneline --follow -- trails/north-ridge.md
+8c4fb12 Rename ridge walk to north ridge walk
+9b91a0a (tag: v1.0) Fix typo in ridge walk time
+5f3a317 Add ridge walk
+
+$ git log --stat -1 8c4fb12
+commit 8c4fb12dd5a5406f73c4fa1da74184e62665785c
+Author: Ben Okafor <ben@example.com>
+Date:   Sat May 9 17:45:00 2026 +0100
+
+    Rename ridge walk to north ridge walk
+
+ index.md                            | 2 +-
+ trails/{ridge.md => north-ridge.md} | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+$ git log -p -1 -- trails/heath.md
+commit 07907052e35935f7148bc6a85557e47e5044b87d
+Author: Chen Wei <chen@example.com>
+Date:   Sun May 10 11:20:00 2026 +0800
+
+    Add dog advice to heath circuit
+
+diff --git a/trails/heath.md b/trails/heath.md
+index 234f0fa..9c52f0f 100644
+--- a/trails/heath.md
++++ b/trails/heath.md
+@@ -3,3 +3,4 @@
+ Distance: 7 km. Time: 2 hours. Difficulty: moderate.
+ 
+ Start at the café and head west across the heath.
++Keep dogs on a lead from March to July: ground-nesting birds.
+
+$ git log --format="%h %ad %an: %s" --date=short -4
+f4cf76b 2026-05-14 Asha Rao: Clarify where to cross on riverside loop
+20d7a72 2026-05-11 Asha Rao: Say how routes are checked
+0790705 2026-05-10 Chen Wei: Add dog advice to heath circuit
+8c4fb12 2026-05-09 Ben Okafor: Rename ridge walk to north ridge walk
+
+$ git log --oneline --first-parent
+f4cf76b (HEAD -> main) Clarify where to cross on riverside loop
+20d7a72 (tag: v1.1) Say how routes are checked
+0790705 Add dog advice to heath circuit
+8c4fb12 Rename ridge walk to north ridge walk
+00c44ea Merge branch 'add-maps'
+c266e25 Add heath circuit
+9b91a0a (tag: v1.0) Fix typo in ridge walk time
+c3e057d Add contributing guide
+ee2c164 Warn about flooding on riverside loop
+5f3a317 Add ridge walk
+5d1c295 Add home page and riverside loop
+
+$ git show --stat HEAD
+commit f4cf76bcdc954a8909385b300de9617b5a92d84a (HEAD -> main)
+Author: Asha Rao <asha@example.com>
+Date:   Thu May 14 07:50:00 2026 +0530
+
+    Clarify where to cross on riverside loop
+
+ trails/riverside.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git show --oneline --stat 00c44ea
+00c44ea Merge branch 'add-maps'
+
+ index.md       | 2 ++
+ trails/maps.md | 3 +++
+ 2 files changed, 5 insertions(+)
+
+$ git rev-parse --short HEAD~2
+0790705
+
+$ git rev-parse --short HEAD^
+20d7a72
+
+$ git log --oneline -1 00c44ea^2
+c582e7d Link maps page from home page
+
+$ git log --oneline main..winter-routes
+43636dc (winter-routes) List winter safety for two walks
+06a57be Start winter routes page
+
+$ git log --oneline winter-routes..main
+f4cf76b (HEAD -> main) Clarify where to cross on riverside loop
+
+$ git branch --all
+* main
+  winter-routes
+
+$ git tag
+v1.0
+v1.1
+
+$ git show v1.0 --stat
+tag v1.0
+Tagger: Ben Okafor <ben@example.com>
+Date:   Tue May 5 19:05:00 2026 +0100
+
+First public version
+
+commit 9b91a0a632c88c14ba77e243ad556d84f3f77c85 (tag: v1.0)
+Author: Ben Okafor <ben@example.com>
+Date:   Tue May 5 19:00:00 2026 +0100
+
+    Fix typo in ridge walk time
+
+ trails/ridge.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+$ git diff v1.0 v1.1 --stat
+ README.md                           | 1 +
+ index.md                            | 5 ++++-
+ trails/heath.md                     | 6 ++++++
+ trails/maps.md                      | 3 +++
+ trails/{ridge.md => north-ridge.md} | 2 +-
+ 5 files changed, 15 insertions(+), 2 deletions(-)
+
+$ git diff --name-status v1.0 v1.1
+M	README.md
+M	index.md
+A	trails/heath.md
+A	trails/maps.md
+R089	trails/ridge.md	trails/north-ridge.md
+
+$ git diff HEAD~1 -- trails/riverside.md
+diff --git a/trails/riverside.md b/trails/riverside.md
+index 9127f1e..d10974c 100644
+--- a/trails/riverside.md
++++ b/trails/riverside.md
+@@ -3,5 +3,5 @@
+ Distance: 5 km. Time: 1.5 hours. Difficulty: easy.
+ 
+ Start at the old bridge and follow the river east.
+-Cross at the weir and return on the north bank.
++Cross at the weir (not the stepping stones) and return on the north bank.
+ The path floods after heavy rain.
+
+$ git diff --word-diff HEAD~1 -- trails/riverside.md
+diff --git a/trails/riverside.md b/trails/riverside.md
+index 9127f1e..d10974c 100644
+--- a/trails/riverside.md
++++ b/trails/riverside.md
+@@ -3,5 +3,5 @@
+Distance: 5 km. Time: 1.5 hours. Difficulty: easy.
+
+Start at the old bridge and follow the river east.
+Cross at the weir {+(not the stepping stones)+} and return on the north bank.
+The path floods after heavy rain.
+
+$ git show v1.0:trails/ridge.md
+# Ridge walk
+
+Distance: 12 km. Time: 5 hours. Difficulty: hard.
+
+Climb from the car park to the ridge.
+Follow the ridge north to the trig point.
+Descend through the forest.
+
+$ git blame trails/riverside.md
+^5d1c295 (Asha Rao 2026-05-01 09:00:00 +0530 1) # Riverside loop
+^5d1c295 (Asha Rao 2026-05-01 09:00:00 +0530 2) 
+^5d1c295 (Asha Rao 2026-05-01 09:00:00 +0530 3) Distance: 5 km. Time: 1.5 hours. Difficulty: easy.
+^5d1c295 (Asha Rao 2026-05-01 09:00:00 +0530 4) 
+^5d1c295 (Asha Rao 2026-05-01 09:00:00 +0530 5) Start at the old bridge and follow the river east.
+f4cf76bc (Asha Rao 2026-05-14 07:50:00 +0530 6) Cross at the weir (not the stepping stones) and return on the north bank.
+ee2c164b (Asha Rao 2026-05-03 08:15:00 +0530 7) The path floods after heavy rain.
+
