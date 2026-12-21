@@ -1,0 +1,126 @@
+$ git clone --depth 1 file://$PWD/big-site.git shallow
+Cloning into 'shallow'...
+
+$ cd shallow
+
+$ git log --oneline
+512f5bb (grafted, HEAD -> main, origin/main, origin/HEAD) Update server notes
+
+$ git rev-parse --is-shallow-repository
+true
+
+$ git fetch --deepen 2
+
+$ git log --oneline
+512f5bb (HEAD -> main, origin/main, origin/HEAD) Update server notes
+e674088 Update web notes
+70ece63 (grafted) Update docs notes
+
+$ cd ..
+
+$ git clone --filter=blob:none file://$PWD/big-site.git partial
+Cloning into 'partial'...
+
+$ cd partial
+
+$ git rev-list --objects --all --missing=print | grep -c '^?'
+2
+
+$ git show --stat --oneline HEAD~5
+713ad51 Update web notes
+ web/notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ git rev-list --objects --all --missing=print | grep -c '^?'
+1
+
+$ cd ..
+
+$ git clone --filter=blob:none --sparse file://$PWD/big-site.git sparse
+Cloning into 'sparse'...
+
+$ cd sparse
+
+$ ls
+
+$ git sparse-checkout set web docs
+
+$ ls
+docs
+web
+
+$ git sparse-checkout list
+docs
+web
+
+$ git sparse-checkout disable
+
+$ ls
+docs
+mobile
+server
+web
+
+$ cd ../shop-app
+
+$ git -c protocol.file.allow=always submodule add ../design-tokens.git tokens
+Cloning into '~/git-101/playground/shop-app/tokens'...
+done.
+
+$ cat .gitmodules
+[submodule "tokens"]
+	path = tokens
+	url = ../design-tokens.git
+
+$ git status --short
+A  .gitmodules
+A  tokens
+
+$ git diff --cached --submodule
+diff --git a/.gitmodules b/.gitmodules
+new file mode 100644
+index 0000000..11e4e8e
+--- /dev/null
++++ b/.gitmodules
+@@ -0,0 +1,3 @@
++[submodule "tokens"]
++	path = tokens
++	url = ../design-tokens.git
+Submodule tokens 0000000...eea8d12 (new submodule)
+
+$ git -C tokens switch --detach v1.0
+HEAD is now at 58366bd Add brand colour
+
+$ git add tokens
+
+$ git commit -m "Add design tokens v1.0 as a submodule"
+[main a3305c8] Add design tokens v1.0 as a submodule
+ 2 files changed, 4 insertions(+)
+ create mode 100644 .gitmodules
+ create mode 160000 tokens
+
+$ git submodule status
+ 58366bd78239ecd566acd8487f169144bed4a7d8 tokens (v1.0)
+
+$ cd ..
+
+$ git -c protocol.file.allow=always clone --recurse-submodules shop-app shop-copy
+Cloning into 'shop-copy'...
+done.
+Submodule 'tokens' (~/git-101/playground/design-tokens.git) registered for path 'tokens'
+Cloning into '~/git-101/playground/shop-copy/tokens'...
+done.
+Submodule path 'tokens': checked out '58366bd78239ecd566acd8487f169144bed4a7d8'
+
+$ cd shop-copy
+
+$ git submodule status
+ 58366bd78239ecd566acd8487f169144bed4a7d8 tokens (v1.0)
+
+$ git -c protocol.file.allow=always submodule update --remote
+Submodule path 'tokens': checked out 'eea8d12aa485f47f896e83297e9e9df713def165'
+
+$ git diff --submodule
+Submodule tokens 58366bd..eea8d12:
+  > Add accent colour
+

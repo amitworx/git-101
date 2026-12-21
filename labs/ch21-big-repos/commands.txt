@@ -1,0 +1,38 @@
+# Chapter 21: big repositories.
+git clone --depth 1 file://$PWD/big-site.git shallow
+cd shallow
+git log --oneline
+git rev-parse --is-shallow-repository
+git fetch --deepen 2
+git log --oneline
+cd ..
+git clone --filter=blob:none file://$PWD/big-site.git partial
+cd partial
+git rev-list --objects --all --missing=print | grep -c '^?'
+git show --stat --oneline HEAD~5
+git rev-list --objects --all --missing=print | grep -c '^?'
+cd ..
+git clone --filter=blob:none --sparse file://$PWD/big-site.git sparse
+cd sparse
+ls
+git sparse-checkout set web docs
+ls
+git sparse-checkout list
+git sparse-checkout disable
+ls
+cd ../shop-app
+git -c protocol.file.allow=always submodule add ../design-tokens.git tokens
+cat .gitmodules
+git status --short
+git diff --cached --submodule
+git -C tokens switch --detach v1.0
+git add tokens
+# date 2026-10-02 09:00:00 +0000
+git commit -m "Add design tokens v1.0 as a submodule"
+git submodule status
+cd ..
+git -c protocol.file.allow=always clone --recurse-submodules shop-app shop-copy
+cd shop-copy
+git submodule status
+git -c protocol.file.allow=always submodule update --remote
+git diff --submodule
