@@ -25,6 +25,15 @@ work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 mkdir -p "$work/home"
 cp "$here/tests/gitconfig" "$work/home/.gitconfig"
+# Tools installed with "pip install --user" live under the real home folder;
+# keep Python pointed there after HOME changes (git filter-repo, Chapter 25).
+if [ -z "${PYTHONUSERBASE:-}" ]; then
+  for py in python3 python; do
+    if base="$("$py" -m site --user-base 2>/dev/null)" && [ -n "$base" ]; then
+      export PYTHONUSERBASE="$base"; break
+    fi
+  done
+fi
 export HOME="$work/home"
 export GIT101_PLAYGROUND="$work/playground"
 export GIT_CONFIG_GLOBAL="$HOME/.gitconfig" GIT_CONFIG_NOSYSTEM=1
