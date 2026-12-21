@@ -1,0 +1,39 @@
+# Chapter 22: the object model.
+git init objects
+cd objects
+find .git/objects -type f
+echo "hello" | git hash-object --stdin
+echo "hello" | git hash-object -w --stdin
+find .git/objects -type f
+git cat-file -t ce0136
+git cat-file -s ce0136
+git cat-file -p ce0136
+#! echo "hello" > greeting.txt
+#! mkdir notes
+#! echo "buy milk" > notes/todo.txt
+git add greeting.txt notes
+find .git/objects -type f | sort
+git ls-files --stage
+git write-tree
+find .git/objects -type f | sort
+git cat-file -p bd9d5f8
+git cat-file -p bd9d5f8:notes
+# date 2026-12-01 09:00:00 +0000
+git commit-tree bd9d5f8 -m "Create greeting and notes by hand"
+git log --oneline
+git cat-file -p ebbe76b
+cat .git/HEAD
+git update-ref refs/heads/main ebbe76b
+cat .git/refs/heads/main
+git log --oneline
+git status
+#! echo "goodbye" >> greeting.txt
+git add greeting.txt
+# date 2026-12-01 10:00:00 +0000
+git commit -m "Say goodbye"
+git cat-file -p HEAD
+git cat-file -p HEAD^{tree}
+git rev-parse HEAD~1:notes HEAD:notes
+git tag -a v1.0 -m "First version"
+git cat-file -p v1.0
+git rev-parse v1.0 v1.0^{commit}

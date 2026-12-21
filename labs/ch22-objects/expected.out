@@ -1,0 +1,115 @@
+$ git init objects
+Initialized empty Git repository in ~/git-101/playground/objects/.git/
+
+$ cd objects
+
+$ find .git/objects -type f
+
+$ echo "hello" | git hash-object --stdin
+ce013625030ba8dba906f756967f9e9ca394464a
+
+$ echo "hello" | git hash-object -w --stdin
+ce013625030ba8dba906f756967f9e9ca394464a
+
+$ find .git/objects -type f
+.git/objects/ce/013625030ba8dba906f756967f9e9ca394464a
+
+$ git cat-file -t ce0136
+blob
+
+$ git cat-file -s ce0136
+6
+
+$ git cat-file -p ce0136
+hello
+
+$ git add greeting.txt notes
+
+$ find .git/objects -type f | sort
+.git/objects/03/3cf0e445d41ea46c78db8a666132423a10fe4b
+.git/objects/ce/013625030ba8dba906f756967f9e9ca394464a
+
+$ git ls-files --stage
+100644 ce013625030ba8dba906f756967f9e9ca394464a 0	greeting.txt
+100644 033cf0e445d41ea46c78db8a666132423a10fe4b 0	notes/todo.txt
+
+$ git write-tree
+bd9d5f8378380952b2e86d19271dfb53b4665d9e
+
+$ find .git/objects -type f | sort
+.git/objects/03/3cf0e445d41ea46c78db8a666132423a10fe4b
+.git/objects/6c/cfa23c479303b0f80b309a4a16c5da81e6542a
+.git/objects/bd/9d5f8378380952b2e86d19271dfb53b4665d9e
+.git/objects/ce/013625030ba8dba906f756967f9e9ca394464a
+
+$ git cat-file -p bd9d5f8
+100644 blob ce013625030ba8dba906f756967f9e9ca394464a	greeting.txt
+040000 tree 6ccfa23c479303b0f80b309a4a16c5da81e6542a	notes
+
+$ git cat-file -p bd9d5f8:notes
+100644 blob 033cf0e445d41ea46c78db8a666132423a10fe4b	todo.txt
+
+$ git commit-tree bd9d5f8 -m "Create greeting and notes by hand"
+ebbe76bf2230b6b6e3edaf7b372f3eb66e29fc91
+
+$ git log --oneline
+fatal: your current branch 'main' does not have any commits yet
+
+$ git cat-file -p ebbe76b
+tree bd9d5f8378380952b2e86d19271dfb53b4665d9e
+author Alex Kim <alex@example.com> 1796115600 +0000
+committer Alex Kim <alex@example.com> 1796115600 +0000
+
+Create greeting and notes by hand
+
+$ cat .git/HEAD
+ref: refs/heads/main
+
+$ git update-ref refs/heads/main ebbe76b
+
+$ cat .git/refs/heads/main
+ebbe76bf2230b6b6e3edaf7b372f3eb66e29fc91
+
+$ git log --oneline
+ebbe76b (HEAD -> main) Create greeting and notes by hand
+
+$ git status
+On branch main
+nothing to commit, working tree clean
+
+$ git add greeting.txt
+
+$ git commit -m "Say goodbye"
+[main 1751abe] Say goodbye
+ 1 file changed, 1 insertion(+)
+
+$ git cat-file -p HEAD
+tree 5fe42ebaa3562dbe675a5fad0175fcaccc9e642f
+parent ebbe76bf2230b6b6e3edaf7b372f3eb66e29fc91
+author Alex Kim <alex@example.com> 1796119200 +0000
+committer Alex Kim <alex@example.com> 1796119200 +0000
+
+Say goodbye
+
+$ git cat-file -p HEAD^{tree}
+100644 blob a32119c8aa4c3edcb7043d8f665b94cb52a922e7	greeting.txt
+040000 tree 6ccfa23c479303b0f80b309a4a16c5da81e6542a	notes
+
+$ git rev-parse HEAD~1:notes HEAD:notes
+6ccfa23c479303b0f80b309a4a16c5da81e6542a
+6ccfa23c479303b0f80b309a4a16c5da81e6542a
+
+$ git tag -a v1.0 -m "First version"
+
+$ git cat-file -p v1.0
+object 1751abe937c95bc80e4e37134fd2793f18ca33a1
+type commit
+tag v1.0
+tagger Alex Kim <alex@example.com> 1796119200 +0000
+
+First version
+
+$ git rev-parse v1.0 v1.0^{commit}
+c797fce4633790f478e7e02649dad7442aeefc4e
+1751abe937c95bc80e4e37134fd2793f18ca33a1
+
