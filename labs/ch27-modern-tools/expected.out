@@ -1,0 +1,55 @@
+$ cd weather-app
+
+$ git worktree add -b agent/search ../weather-search
+Preparing worktree (new branch 'agent/search')
+HEAD is now at a39df24 Show a forecast for one city
+
+$ git worktree add -b agent/units ../weather-units
+Preparing worktree (new branch 'agent/units')
+HEAD is now at a39df24 Show a forecast for one city
+
+$ git worktree list
+~/git-101/playground/weather-app    a39df24 [main]
+~/git-101/playground/weather-search a39df24 [agent/search]
+~/git-101/playground/weather-units  a39df24 [agent/units]
+
+$ git log --oneline --all
+7d5393e (agent/units) Show the temperature in Celsius
+520baa8 (agent/search) Add city search by prefix
+a39df24 (HEAD -> main) Show a forecast for one city
+
+$ git log --oneline main..agent/units
+7d5393e (agent/units) Show the temperature in Celsius
+
+$ git diff main...agent/units
+diff --git a/app.js b/app.js
+index dffef8f..39bd6a2 100644
+--- a/app.js
++++ b/app.js
+@@ -1,3 +1,3 @@
+ export function forecast(city) {
+-  return `Sunny in ${city}`;
++  return `Sunny in ${city}, 21 °C`;
+ }
+
+$ git log --format="%h %s [%(trailers:key=Assisted-by,valueonly,separator=%x2C )]" --all
+7d5393e Show the temperature in Celsius [Example Assistant]
+520baa8 Add city search by prefix [Example Assistant]
+a39df24 Show a forecast for one city []
+
+$ git merge --no-edit agent/search
+Updating a39df24..520baa8
+Fast-forward
+ search.js | 3 +++
+ 1 file changed, 3 insertions(+)
+ create mode 100644 search.js
+
+$ git worktree remove ../weather-search
+
+$ git branch -d agent/search
+Deleted branch agent/search (was 520baa8).
+
+$ git worktree list
+~/git-101/playground/weather-app   520baa8 [main]
+~/git-101/playground/weather-units 7d5393e [agent/units]
+

@@ -1,0 +1,23 @@
+# Chapter 27: Git with modern tools.
+cd weather-app
+git worktree add -b agent/search ../weather-search
+git worktree add -b agent/units ../weather-units
+git worktree list
+# The first assistant works in weather-search.
+#! printf 'export function search(prefix, cities) {\n  return cities.filter((c) => c.startsWith(prefix));\n}\n' > ../weather-search/search.js
+# date 2026-12-10 10:00:00 +0000
+#! git -C ../weather-search add search.js
+#! git -C ../weather-search commit -q -m "Add city search by prefix" --trailer "Assisted-by: Example Assistant"
+# The second assistant works in weather-units.
+#! perl -pi -e 's/Sunny in \$\{city\}/Sunny in \${city}, 21 °C/' ../weather-units/app.js
+# date 2026-12-10 10:05:00 +0000
+#! git -C ../weather-units commit -q -a -m "Show the temperature in Celsius" --trailer "Assisted-by: Example Assistant"
+git log --oneline --all
+git log --oneline main..agent/units
+git diff main...agent/units
+git log --format="%h %s [%(trailers:key=Assisted-by,valueonly,separator=%x2C )]" --all
+# date 2026-12-10 11:00:00 +0000
+git merge --no-edit agent/search
+git worktree remove ../weather-search
+git branch -d agent/search
+git worktree list
