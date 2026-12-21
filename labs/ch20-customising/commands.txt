@@ -1,0 +1,27 @@
+# Chapter 20: customising Git.
+cd fruit-stand
+git config --global alias.lg "log --oneline --graph --all"
+git lg
+git config --global alias.last "log -1 --date=short --format='%h %s (%an, %ad)'"
+git last
+git config --global alias.aliases "!git config --get-regexp '^alias\.'"
+git aliases
+#! printf '[user]\n\temail = alex@work.example\n' > ~/work.gitconfig
+git config --global includeIf."gitdir:**/fruit-stand/".path "~/work.gitconfig"
+git config user.email
+git config --show-origin user.email
+cd ..
+git config user.email
+cd fruit-stand
+git diff HEAD~1 HEAD -- shopping.list
+#! printf '*.list diff=sorted\nCHANGELOG.md merge=union\n' > .gitattributes
+cat .gitattributes
+git config diff.sorted.textconv sort
+git diff HEAD~1 HEAD -- shopping.list
+git check-attr diff merge -- shopping.list CHANGELOG.md
+git add .gitattributes
+# date 2026-11-04 09:00:00 +0000
+git commit -m "Add diff and merge drivers"
+git merge --no-edit add-mango
+git merge --no-edit add-kiwi
+cat CHANGELOG.md

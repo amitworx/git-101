@@ -1,0 +1,22 @@
+# Chapter 19: hooks.
+cd recipe-box
+git ls-files --stage .githooks
+cat .githooks/pre-commit
+git config core.hooksPath .githooks
+#! printf 'Soup: leeks, potatoes. DEBUG check salt\n' > recipes/soup.txt
+git add recipes/soup.txt
+# date 2026-11-02 09:00:00 +0000
+git commit -m "feat: add a soup recipe"
+#! printf 'Soup: leeks, potatoes.\n' > recipes/soup.txt
+git add recipes/soup.txt
+git commit -m "soup"
+git commit -m "feat: add a soup recipe"
+git config hook.whitespace.event pre-commit
+git config hook.whitespace.command "git diff --cached --check"
+git hook list pre-commit
+#! printf 'Toast: bread, butter.   \n' > recipes/toast.txt
+git add recipes/toast.txt
+git commit -m "feat: add toast"
+git commit --no-verify -m "wip"
+git log --oneline
+cat .github/workflows/ci.yml

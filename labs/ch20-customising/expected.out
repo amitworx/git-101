@@ -1,0 +1,100 @@
+$ cd fruit-stand
+
+$ git config --global alias.lg "log --oneline --graph --all"
+
+$ git lg
+* 8dcf81b (add-kiwi) Note kiwis in the changelog
+| * fa8bfc4 (add-mango) Note mangoes in the changelog
+|/  
+* 019dbef (HEAD -> main) Add cherries to the shopping list
+* d6809e0 Open the fruit stand
+
+$ git config --global alias.last "log -1 --date=short --format='%h %s (%an, %ad)'"
+
+$ git last
+019dbef Add cherries to the shopping list (Alex Kim, 2026-11-02)
+
+$ git config --global alias.aliases "!git config --get-regexp '^alias\.'"
+
+$ git aliases
+alias.lg log --oneline --graph --all
+alias.last log -1 --date=short --format='%h %s (%an, %ad)'
+alias.aliases !git config --get-regexp '^alias\.'
+
+$ git config --global includeIf."gitdir:**/fruit-stand/".path "~/work.gitconfig"
+
+$ git config user.email
+alex@work.example
+
+$ git config --show-origin user.email
+file:~/work.gitconfig	alex@work.example
+
+$ cd ..
+
+$ git config user.email
+alex@example.com
+
+$ cd fruit-stand
+
+$ git diff HEAD~1 HEAD -- shopping.list
+diff --git a/shopping.list b/shopping.list
+index d578c62..8e0a5a5 100644
+--- a/shopping.list
++++ b/shopping.list
+@@ -1,3 +1,4 @@
++pears
+ apples
++cherries
+ bananas
+-pears
+
+$ cat .gitattributes
+*.list diff=sorted
+CHANGELOG.md merge=union
+
+$ git config diff.sorted.textconv sort
+
+$ git diff HEAD~1 HEAD -- shopping.list
+diff --git a/shopping.list b/shopping.list
+index d578c62..8e0a5a5 100644
+--- a/shopping.list
++++ b/shopping.list
+@@ -1,3 +1,4 @@
+ apples
+ bananas
++cherries
+ pears
+
+$ git check-attr diff merge -- shopping.list CHANGELOG.md
+shopping.list: diff: sorted
+shopping.list: merge: unspecified
+CHANGELOG.md: diff: unspecified
+CHANGELOG.md: merge: union
+
+$ git add .gitattributes
+
+$ git commit -m "Add diff and merge drivers"
+[main 63ddeb9] Add diff and merge drivers
+ 1 file changed, 2 insertions(+)
+ create mode 100644 .gitattributes
+
+$ git merge --no-edit add-mango
+Merge made by the 'ort' strategy.
+ CHANGELOG.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ git merge --no-edit add-kiwi
+Auto-merging CHANGELOG.md
+Merge made by the 'ort' strategy.
+ CHANGELOG.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+$ cat CHANGELOG.md
+# Changelog
+
+## Unreleased
+
+- Sell apples
+- Sell mangoes
+- Sell kiwis
+

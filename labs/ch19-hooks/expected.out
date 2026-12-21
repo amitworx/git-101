@@ -1,0 +1,75 @@
+$ cd recipe-box
+
+$ git ls-files --stage .githooks
+100755 682cc1bc909bf3197327f284f4f8ea525577f0ed 0	.githooks/commit-msg
+100755 c61f43dbe57319687ea63fcc3e6707fb58c2504c 0	.githooks/pre-commit
+
+$ cat .githooks/pre-commit
+#!/bin/sh
+# Refuse to commit added lines that still contain DEBUG.
+if git diff --cached -U0 | grep -q '^+.*DEBUG'; then
+    echo "pre-commit: remove these DEBUG lines before committing:" >&2
+    git diff --cached -U0 | grep '^+.*DEBUG' >&2
+    exit 1
+fi
+
+$ git config core.hooksPath .githooks
+
+$ git add recipes/soup.txt
+
+$ git commit -m "feat: add a soup recipe"
+pre-commit: remove these DEBUG lines before committing:
++Soup: leeks, potatoes. DEBUG check salt
+
+$ git add recipes/soup.txt
+
+$ git commit -m "soup"
+commit-msg: "soup" is not a Conventional Commits subject.
+commit-msg: for example: feat: add a soup recipe
+
+$ git commit -m "feat: add a soup recipe"
+[main 0c7c52a] feat: add a soup recipe
+ 1 file changed, 1 insertion(+)
+ create mode 100644 recipes/soup.txt
+
+$ git config hook.whitespace.event pre-commit
+
+$ git config hook.whitespace.command "git diff --cached --check"
+
+$ git hook list pre-commit
+whitespace
+hook from hookdir
+
+$ git add recipes/toast.txt
+
+$ git commit -m "feat: add toast"
+recipes/toast.txt:1: trailing whitespace.
++Toast: bread, butter.   
+
+$ git commit --no-verify -m "wip"
+[main c7dcf6f] wip
+ 1 file changed, 1 insertion(+)
+ create mode 100644 recipes/toast.txt
+
+$ git log --oneline
+c7dcf6f (HEAD -> main) wip
+0c7c52a feat: add a soup recipe
+aefe86b feat: start the recipe box with hooks and CI
+
+$ cat .github/workflows/ci.yml
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every recipe has ingredients
+        run: grep -L ':' recipes/*.txt | (! grep .)
+      - name: The script runs
+        run: sh recipes.sh
+
